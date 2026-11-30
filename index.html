@@ -9,37 +9,20 @@
 
 <style>
 :root{
---bg:#071226;
---panel:#0d1d3b;
---panel2:#10264b;
---blue:#2563eb;
---cyan:#38bdf8;
---white:#f4f8ff;
---muted:#a9b9d5;
---line:#20395f;
---gold:#d4af37
+--bg:#071226;--panel:#0d1d3b;--panel2:#10264b;
+--blue:#2563eb;--cyan:#38bdf8;--white:#f4f8ff;
+--muted:#a9b9d5;--line:#20395f;--gold:#d4af37
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-margin:0;
-background:radial-gradient(circle at 85% 0%,#142d58 0,transparent 34%),var(--bg);
-color:var(--white);
-font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-line-height:1.65
+margin:0;background:radial-gradient(circle at 85% 0%,#142d58 0,transparent 34%),var(--bg);
+color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65
 }
 a{color:var(--cyan);text-decoration:none}
 .wrap{max-width:1180px;margin:auto;padding:0 20px}
-header{
-position:sticky;top:0;z-index:5;
-background:#071226ef;
-backdrop-filter:blur(14px);
-border-bottom:1px solid var(--line)
-}
-.nav{
-display:flex;align-items:center;justify-content:space-between;
-gap:16px;padding:14px 0
-}
+header{position:sticky;top:0;z-index:5;background:#071226ef;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
 .brand{font-weight:900;letter-spacing:1px;font-size:21px}
 .brand span{color:var(--cyan)}
 nav{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
@@ -48,34 +31,24 @@ nav a:hover{color:white}
 button,.btn{
 border:0;border-radius:12px;padding:11px 16px;
 background:linear-gradient(120deg,var(--blue),#167bbd);
-color:white;font-weight:750;cursor:pointer;display:inline-block;
-font:inherit
+color:white;font-weight:750;cursor:pointer;display:inline-block;font:inherit
 }
 button:disabled{opacity:.55;cursor:not-allowed}
-button.secondary,.btn.secondary{
-background:#14294c;border:1px solid #34527e
-}
+button.secondary,.btn.secondary{background:#14294c;border:1px solid #34527e}
 .lang{padding:8px 12px}
-.hero{
-padding:76px 0 54px;
-display:grid;grid-template-columns:1.3fr .7fr;
-gap:30px;align-items:center
-}
+.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
 .eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}
 h1{font-size:clamp(36px,6vw,64px);line-height:1.12;margin:12px 0}
 h1 em{font-style:normal;color:var(--cyan)}
 .lead{color:var(--muted);max-width:680px;font-size:17px}
 .hero-card,.card,.toolbox,.panel{
 background:linear-gradient(145deg,#10264a,#0b1933);
-border:1px solid var(--line);border-radius:20px;padding:22px;
-box-shadow:0 16px 40px #0002
+border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 40px #0002
 }
 .orb{
-width:210px;height:210px;margin:10px auto;border-radius:50%;
-display:grid;place-items:center;
+width:210px;height:210px;margin:10px auto;border-radius:50%;display:grid;place-items:center;
 background:radial-gradient(circle,#2563eb 0,#102b61 48%,#08152d 72%);
-box-shadow:0 0 65px #2563eb55;
-border:1px solid #4e8cff66;font-size:36px;font-weight:900
+box-shadow:0 0 65px #2563eb55;border:1px solid #4e8cff66;font-size:36px;font-weight:900
 }
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
 .stat{background:#0a1830;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}
@@ -92,46 +65,71 @@ section{padding:40px 0}
 .field{display:flex;gap:8px;margin:12px 0}
 .field input{flex:1;min-width:0}
 .input,textarea{
-width:100%;background:#07152c;color:white;
-border:1px solid #29466f;border-radius:12px;
-padding:13px;font:inherit;outline:none
+width:100%;background:#07152c;color:white;border:1px solid #29466f;
+border-radius:12px;padding:13px;font:inherit;outline:none
 }
 .input:focus,textarea:focus{border-color:var(--cyan)}
 .result{
 display:none;background:#07152c;border:1px solid #29466f;
-border-radius:12px;padding:13px;margin-top:12px;
-color:var(--muted);overflow-wrap:anywhere
+border-radius:12px;padding:13px;margin-top:12px;color:var(--muted);overflow-wrap:anywhere
 }
 .note{font-size:12px;color:var(--muted)}
-.pill{
-display:inline-block;background:#112c51;color:#9bdcff;
-padding:5px 10px;border-radius:99px;font-size:12px
-}
+.pill{display:inline-block;background:#112c51;color:#9bdcff;padding:5px 10px;border-radius:99px;font-size:12px}
 .feature-list{padding:0 20px;color:var(--muted)}
 .feature-list li{margin:7px 0}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
-[dir="ltr"] .field{direction:ltr}
 .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .auth-box{background:#0a1830;border:1px solid var(--line);border-radius:16px;padding:18px}
 .auth-box h3{margin:0 0 12px}
 .auth-box label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
 .auth-box input{
-width:100%;background:#07152c;color:white;
-border:1px solid #29466f;border-radius:11px;
-padding:12px;font:inherit;direction:ltr;text-align:left
+width:100%;background:#07152c;color:white;border:1px solid #29466f;
+border-radius:11px;padding:12px;font:inherit;direction:ltr;text-align:left
 }
 .auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .auth-status{
-margin-top:14px;padding:12px;border-radius:12px;
-background:#07152c;border:1px solid #29466f;
-color:#c7d8f2;overflow-wrap:anywhere;min-height:44px
+margin-top:14px;padding:12px;border-radius:12px;background:#07152c;
+border:1px solid #29466f;color:#c7d8f2;overflow-wrap:anywhere;min-height:44px
 }
 .account-bar{
-display:flex;justify-content:space-between;align-items:center;
-gap:12px;flex-wrap:wrap;background:#07152c;
-border:1px solid #29466f;border-radius:12px;padding:12px;margin-top:14px
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+background:#07152c;border:1px solid #29466f;border-radius:12px;padding:12px;margin-top:14px
 }
 .hidden{display:none!important}
+
+/* GEDAWY AI CHAT */
+.chat-panel{
+background:linear-gradient(145deg,#10264a,#0b1933);
+border:1px solid #29466f;border-radius:20px;padding:18px
+}
+.chat-top{
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;flex-wrap:wrap;margin-bottom:14px
+}
+.chat-messages{
+height:390px;overflow-y:auto;background:#07152c;border:1px solid #29466f;
+border-radius:15px;padding:14px;display:flex;flex-direction:column;gap:12px
+}
+.message{
+max-width:88%;padding:12px 15px;border-radius:15px;
+white-space:pre-wrap;overflow-wrap:anywhere
+}
+.message.user{
+align-self:flex-start;background:#17428a;border:1px solid #3974d5
+}
+.message.ai{
+align-self:flex-end;background:#102b49;border:1px solid #24608c
+}
+.message.system{
+align-self:center;max-width:100%;background:#18243b;color:#b8c9df;
+font-size:13px;text-align:center
+}
+.message small{display:block;font-size:10px;opacity:.7;margin-bottom:4px}
+.chat-compose{display:flex;gap:9px;margin-top:12px;align-items:stretch}
+.chat-compose textarea{min-height:54px;max-height:130px;resize:vertical;flex:1}
+.chat-compose button{min-width:90px}
+.chat-status{color:var(--muted);font-size:12px;margin-top:10px;min-height:22px}
+.chat-hint{font-size:12px;color:var(--muted);margin-top:8px}
 @media(max-width:800px){
 .hero{grid-template-columns:1fr;padding-top:48px}
 .grid{grid-template-columns:1fr 1fr}
@@ -144,17 +142,21 @@ nav{display:none}
 .grid{grid-template-columns:1fr}
 .stats{grid-template-columns:1fr 1fr}
 .nav{flex-wrap:wrap}
+.chat-messages{height:350px}
+.message{max-width:95%}
+.chat-compose button{min-width:70px;padding:10px}
 }
+[dir="ltr"] .field{direction:ltr}
 </style>
 </head>
 
 <body>
-
 <header>
 <div class="wrap nav">
 <div class="brand">GEDAWY <span>AI</span> <small style="font-size:10px;color:#9bb1d0">2026</small></div>
 <nav>
 <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+<a href="#assistant" data-ar="المساعد الذكي" data-en="AI Assistant">المساعد الذكي</a>
 <a href="#scanner" data-ar="فحص الهوية والروابط" data-en="ID & Link Scanner">فحص الهوية والروابط</a>
 <a href="#safe" data-ar="الحماية" data-en="Safety">الحماية</a>
 <a href="#plans" data-ar="الخطط" data-en="Plans">الخطط</a>
@@ -165,24 +167,17 @@ nav{display:none}
 </header>
 
 <main class="wrap">
-
 <div class="hero">
 <div>
-<div class="eyebrow" data-ar="منصة ذكية واحدة • للطلاب والرياضيين وصناع المحتوى" data-en="ONE SMART PLATFORM • FOR STUDENTS, ATHLETES & CREATORS">
-منصة ذكية واحدة • للطلاب والرياضيين وصناع المحتوى
-</div>
-<h1 data-ar="طوّر يومك مع <em>GEDAWY AI</em>" data-en="Upgrade your day with <em>GEDAWY AI</em>">
-طوّر يومك مع <em>GEDAWY AI</em>
-</h1>
-<p class="lead" data-ar="مساعدك الذكي للتعلّم والرياضة والإدارة وصناعة المحتوى والأمان الرقمي — في مكان واحد وبواجهة عربية وإنجليزية." data-en="Your smart companion for learning, sports, management, content creation and digital safety — in one Arabic and English platform.">
-مساعدك الذكي للتعلّم والرياضة والإدارة وصناعة المحتوى والأمان الرقمي — في مكان واحد وبواجهة عربية وإنجليزية.
-</p>
-<a class="btn" href="#services" data-ar="اكتشف الخدمات" data-en="Explore services">اكتشف الخدمات</a>
-<a class="btn secondary" href="#scanner" data-ar="جرّب أدوات الفحص" data-en="Try scanners">جرّب أدوات الفحص</a>
+<div class="eyebrow">منصة ذكية واحدة • للطلاب والرياضيين وصناع المحتوى</div>
+<h1>طوّر يومك مع <em>GEDAWY AI</em></h1>
+<p class="lead">مساعدك الذكي للتعلّم والرياضة والإدارة وصناعة المحتوى والأمان الرقمي — في مكان واحد وبواجهة عربية وإنجليزية.</p>
+<a class="btn" href="#services">اكتشف الخدمات</a>
+<a class="btn secondary" href="#assistant">جرّب المساعد الذكي</a>
 <div class="stats">
-<div class="stat"><b>AI</b><span data-ar="مساعد ذكي" data-en="AI assistant">مساعد ذكي</span></div>
-<div class="stat"><b>AR / EN</b><span data-ar="لغتان" data-en="Bilingual">لغتان</span></div>
-<div class="stat"><b>2026</b><span data-ar="نسخة البداية" data-en="Launch edition">نسخة البداية</span></div>
+<div class="stat"><b>AI</b><span>مساعد ذكي</span></div>
+<div class="stat"><b>AR / EN</b><span>لغتان</span></div>
+<div class="stat"><b>2026</b><span>نسخة البداية</span></div>
 </div>
 </div>
 <div class="hero-card">
@@ -190,143 +185,158 @@ nav{display:none}
 <div style="text-align:center">
 <span class="pill">SMART • SECURE • SIMPLE</span>
 <h3>GEDAWY AI</h3>
-<p class="note" data-ar="بوابتك الرقمية للتعلّم والإنجاز" data-en="Your digital gateway to learning and achievement">بوابتك الرقمية للتعلّم والإنجاز</p>
+<p class="note">بوابتك الرقمية للتعلّم والإنجاز</p>
 </div>
 </div>
 </div>
 
 <section id="account">
 <div class="section-head">
-<h2 data-ar="حساب GEDAWY AI" data-en="GEDAWY AI Account">حساب GEDAWY AI</h2>
-<p data-ar="أنشئ حسابك أو سجّل الدخول ببريدك الإلكتروني." data-en="Create an account or sign in with your email.">أنشئ حسابك أو سجّل الدخول ببريدك الإلكتروني.</p>
+<h2>حساب GEDAWY AI</h2>
+<p>أنشئ حسابك أو سجّل الدخول ببريدك الإلكتروني.</p>
 </div>
 <div class="panel">
 <div class="auth-grid">
 <div class="auth-box">
-<h3 data-ar="إنشاء حساب جديد" data-en="Create account">إنشاء حساب جديد</h3>
-<label for="signupEmail" data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</label>
+<h3>إنشاء حساب جديد</h3>
+<label for="signupEmail">البريد الإلكتروني</label>
 <input id="signupEmail" type="email" autocomplete="email" placeholder="name@example.com">
-<label for="signupPassword" data-ar="كلمة المرور (6 أحرف على الأقل)" data-en="Password (at least 6 characters)">كلمة المرور (6 أحرف على الأقل)</label>
+<label for="signupPassword">كلمة المرور (6 أحرف على الأقل)</label>
 <input id="signupPassword" type="password" autocomplete="new-password" minlength="6" placeholder="••••••••">
-<div class="auth-actions">
-<button id="signupBtn" type="button" data-ar="إنشاء الحساب" data-en="Sign up">إنشاء الحساب</button>
-</div>
+<div class="auth-actions"><button id="signupBtn" type="button">إنشاء الحساب</button></div>
 </div>
 <div class="auth-box">
-<h3 data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</h3>
-<label for="loginEmail" data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</label>
+<h3>تسجيل الدخول</h3>
+<label for="loginEmail">البريد الإلكتروني</label>
 <input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com">
-<label for="loginPassword" data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+<label for="loginPassword">كلمة المرور</label>
 <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••">
-<div class="auth-actions">
-<button id="loginBtn" type="button" data-ar="دخول" data-en="Sign in">دخول</button>
+<div class="auth-actions"><button id="loginBtn" type="button">دخول</button></div>
 </div>
 </div>
-</div>
-<div id="authStatus" class="auth-status" role="status" aria-live="polite">
-جاري تجهيز نظام الحسابات...
-</div>
+<div id="authStatus" class="auth-status" role="status" aria-live="polite">جاري تجهيز نظام الحسابات...</div>
 <div id="accountBar" class="account-bar hidden">
-<span><b data-ar="الحساب الحالي:" data-en="Signed in as:">الحساب الحالي:</b> <span id="accountEmail"></span></span>
-<button id="logoutBtn" class="secondary" type="button" data-ar="تسجيل الخروج" data-en="Sign out">تسجيل الخروج</button>
+<span><b>الحساب الحالي:</b> <span id="accountEmail"></span></span>
+<button id="logoutBtn" class="secondary" type="button">تسجيل الخروج</button>
 </div>
-<p class="note" data-ar="قد يطلب منك تأكيد بريدك الإلكتروني قبل أول تسجيل دخول. لا تشارك كلمة المرور أو رموز التأكيد مع أي شخص." data-en="You may need to confirm your email before your first sign-in. Never share your password or verification codes.">
-قد يطلب منك تأكيد بريدك الإلكتروني قبل أول تسجيل دخول. لا تشارك كلمة المرور أو رموز التأكيد مع أي شخص.
-</p>
+<p class="note">قد يطلب منك تأكيد بريدك الإلكتروني قبل أول تسجيل دخول. لا تشارك كلمة المرور أو رموز التأكيد مع أي شخص.</p>
 </div>
 </section>
 
 <section id="services">
 <div class="section-head">
-<h2 data-ar="منظومة الخدمات" data-en="Platform services">منظومة الخدمات</h2>
-<p data-ar="كل أدواتك الأساسية في لوحة واحدة قابلة للتطوير." data-en="Your essential tools in one expandable dashboard.">كل أدواتك الأساسية في لوحة واحدة قابلة للتطوير.</p>
+<h2>منظومة الخدمات</h2>
+<p>كل أدواتك الأساسية في لوحة واحدة قابلة للتطوير.</p>
 </div>
 <div class="grid">
-<div class="card"><div class="icon">🤖</div><h3 data-ar="المساعد الذكي" data-en="AI Assistant">المساعد الذكي</h3><p data-ar="مركز محادثة لمساعدتك في الأسئلة والأفكار والمهام. يتطلب ربط خدمة ذكاء اصطناعي وخادم خلفي." data-en="A chat hub for questions, ideas and tasks. Requires an AI provider and backend integration.">مركز محادثة لمساعدتك في الأسئلة والأفكار والمهام. يتطلب ربط خدمة ذكاء اصطناعي وخادم خلفي.</p></div>
-<div class="card"><div class="icon">📚</div><h3 data-ar="المساعد الدراسي" data-en="Study Assistant">المساعد الدراسي</h3><p data-ar="تلخيص الدروس، تنظيم المذاكرة، إعداد الأسئلة وخطط المراجعة." data-en="Summaries, study schedules, practice questions and revision plans.">تلخيص الدروس، تنظيم المذاكرة، إعداد الأسئلة وخطط المراجعة.</p></div>
-<div class="card"><div class="icon">🏅</div><h3 data-ar="أكاديمية GEDAWY" data-en="GEDAWY Academy">أكاديمية GEDAWY</h3><p data-ar="علوم الرياضة واللياقة والتدريب والتثقيف الرياضي. لا توجد شهادات عند الإطلاق." data-en="Sports science, fitness, coaching and sports education. No certificates at launch.">علوم الرياضة واللياقة والتدريب والتثقيف الرياضي. لا توجد شهادات عند الإطلاق.</p></div>
-<div class="card"><div class="icon">🏟️</div><h3 data-ar="الإدارة الرياضية" data-en="Sports Management">الإدارة الرياضية</h3><p data-ar="تنظيم البطولات والجداول والفرق والنتائج واللجان والمهام الإدارية." data-en="Manage tournaments, schedules, teams, results, committees and admin tasks.">تنظيم البطولات والجداول والفرق والنتائج واللجان والمهام الإدارية.</p></div>
-<div class="card"><div class="icon">🎬</div><h3 data-ar="صناعة المحتوى" data-en="Content Studio">صناعة المحتوى</h3><p data-ar="أفكار منشورات وسيناريوهات قصيرة وعناوين ووصف وهاشتاجات." data-en="Post ideas, short-form scripts, titles, captions and hashtags.">أفكار منشورات وسيناريوهات قصيرة وعناوين ووصف وهاشتاجات.</p></div>
-<div class="card"><div class="icon">🧰</div><h3 data-ar="الأدوات الرقمية" data-en="Digital Tools">الأدوات الرقمية</h3><p data-ar="مجموعة أدوات إنتاجية وحاسبات ومساعدات يومية قابلة للإضافة." data-en="A growing collection of productivity tools, calculators and daily helpers.">مجموعة أدوات إنتاجية وحاسبات ومساعدات يومية قابلة للإضافة.</p></div>
-<div class="card"><div class="icon">🛡️</div><h3>GEDAWY SAFE</h3><p data-ar="إرشادات استعادة الهاتف المفقود وتأمين الحسابات والإبلاغ عن السرقة والاحتيال." data-en="Guides for recovering lost phones, securing accounts and reporting theft or fraud.">إرشادات استعادة الهاتف المفقود وتأمين الحسابات والإبلاغ عن السرقة والاحتيال.</p></div>
-<div class="card"><div class="icon">🔎</div><h3>GEDAWY ID & LINK SCANNER</h3><p data-ar="فحص آمن للأرقام والروابط ومعلومات النطاق العامة ومؤشرات التصيّد." data-en="Safe phone-number and URL checks, public domain details and phishing indicators.">فحص آمن للأرقام والروابط ومعلومات النطاق العامة ومؤشرات التصيّد.</p></div>
-<div class="card"><div class="icon">📨</div><h3 data-ar="بوت تيليجرام وواتساب" data-en="Telegram & WhatsApp Bot">بوت تيليجرام وواتساب</h3><p data-ar="واجهة موحدة للوصول إلى خدمات المنصة. تحتاج ربط API واستضافة؛ واتساب للأعمال قد يتطلب رسومًا." data-en="A unified entry point to platform services. Requires API and hosting; WhatsApp Business may incur fees.">واجهة موحدة للوصول إلى خدمات المنصة. تحتاج ربط API واستضافة؛ واتساب للأعمال قد يتطلب رسومًا.</p></div>
+<div class="card"><div class="icon">🤖</div><h3>المساعد الذكي</h3><p>محادثة ذكية للأسئلة والأفكار والمهام باستخدام Gemini.</p><a href="#assistant">افتح المساعد ←</a></div>
+<div class="card"><div class="icon">📚</div><h3>المساعد الدراسي</h3><p>تلخيص الدروس، تنظيم المذاكرة، إعداد الأسئلة وخطط المراجعة.</p></div>
+<div class="card"><div class="icon">🏅</div><h3>أكاديمية GEDAWY</h3><p>علوم الرياضة واللياقة والتدريب والتثقيف الرياضي.</p></div>
+<div class="card"><div class="icon">🏟️</div><h3>الإدارة الرياضية</h3><p>تنظيم البطولات والجداول والفرق والنتائج واللجان.</p></div>
+<div class="card"><div class="icon">🎬</div><h3>صناعة المحتوى</h3><p>أفكار منشورات وسيناريوهات قصيرة وعناوين وهاشتاجات.</p></div>
+<div class="card"><div class="icon">🧰</div><h3>الأدوات الرقمية</h3><p>مجموعة أدوات إنتاجية وحاسبات ومساعدات يومية.</p></div>
+<div class="card"><div class="icon">🛡️</div><h3>GEDAWY SAFE</h3><p>إرشادات استعادة الهاتف المفقود وتأمين الحسابات والإبلاغ عن السرقة والاحتيال.</p></div>
+<div class="card"><div class="icon">🔎</div><h3>GEDAWY ID & LINK SCANNER</h3><p>فحص آمن للأرقام والروابط ومعلومات النطاق العامة ومؤشرات التصيّد.</p></div>
+<div class="card"><div class="icon">📨</div><h3>بوت تيليجرام وواتساب</h3><p>واجهة موحدة للوصول إلى خدمات المنصة. تحتاج ربط API واستضافة.</p></div>
+</div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section id="assistant">
+<div class="section-head">
+<h2>🤖 GEDAWY AI Assistant</h2>
+<p>مساعدك الذكي للمذاكرة والرياضة والعمل والأفكار.</p>
+</div>
+<div class="chat-panel">
+<div class="chat-top">
+<div>
+<strong>GEDAWY AI</strong>
+<div class="note">Powered by Gemini 2.5 Flash</div>
+</div>
+<button id="clearChat" class="secondary" type="button">مسح المحادثة</button>
+</div>
+<div id="chatMessages" class="chat-messages" aria-live="polite">
+<div class="message ai"><small>GEDAWY AI</small>أهلاً بيك! أنا مساعدك الذكي. اسألني عن أي حاجة أقدر أساعدك فيها.</div>
+</div>
+<div class="chat-compose">
+<textarea id="chatInput" placeholder="اكتب رسالتك هنا..." rows="2"></textarea>
+<button id="sendChat" type="button">إرسال</button>
+</div>
+<div id="chatStatus" class="chat-status">سجّل الدخول أولاً لاستخدام المساعد الذكي.</div>
+<div class="chat-hint">لا ترسل كلمات المرور أو بياناتك السرية في المحادثة.</div>
 </div>
 </section>
 
 <section id="scanner">
 <div class="section-head">
 <h2>GEDAWY ID & LINK SCANNER</h2>
-<p data-ar="أدوات أولية محلية في المتصفح — لا تكشف بيانات شخصية خاصة." data-en="Initial browser-side utilities — they do not reveal private personal data.">أدوات أولية محلية في المتصفح — لا تكشف بيانات شخصية خاصة.</p>
+<p>أدوات أولية محلية في المتصفح — لا تكشف بيانات شخصية خاصة.</p>
 </div>
 <div class="tools">
 <div class="toolbox">
-<h3 data-ar="📱 فحص رقم هاتف" data-en="📱 Phone number check">📱 فحص رقم هاتف</h3>
-<p class="note" data-ar="يعرض صيغة الرقم ومفتاح الدولة بشكل تقريبي. لا يستخرج اسم المالك أو عنوانه أو موقعه." data-en="Shows a basic number format and country calling code. It does not identify the owner, address or location.">يعرض صيغة الرقم ومفتاح الدولة بشكل تقريبي. لا يستخرج اسم المالك أو عنوانه أو موقعه.</p>
+<h3>📱 فحص رقم هاتف</h3>
+<p class="note">يعرض صيغة الرقم ومفتاح الدولة بشكل تقريبي. لا يستخرج اسم المالك أو عنوانه أو موقعه.</p>
 <div class="field">
 <input class="input" id="phone" placeholder="+20 1XXXXXXXXX" dir="ltr">
-<button type="button" onclick="checkPhone()" data-ar="افحص" data-en="Check">افحص</button>
+<button type="button" onclick="checkPhone()">افحص</button>
 </div>
 <div class="result" id="phoneResult"></div>
 </div>
 <div class="toolbox">
-<h3 data-ar="🔗 فحص رابط" data-en="🔗 URL check">🔗 فحص رابط</h3>
-<p class="note" data-ar="يحلل شكل الرابط واسم النطاق فقط في هذه النسخة. لا يفتح الرابط ولا يؤكد سلامته." data-en="This version parses the URL and domain only. It does not open the link or certify it as safe.">يحلل شكل الرابط واسم النطاق فقط في هذه النسخة. لا يفتح الرابط ولا يؤكد سلامته.</p>
+<h3>🔗 فحص رابط</h3>
+<p class="note">يحلل شكل الرابط واسم النطاق فقط. لا يفتح الرابط ولا يؤكد سلامته.</p>
 <div class="field">
 <input class="input" id="url" placeholder="https://example.com" dir="ltr">
-<button type="button" onclick="checkUrl()" data-ar="افحص" data-en="Check">افحص</button>
+<button type="button" onclick="checkUrl()">افحص</button>
 </div>
 <div class="result" id="urlResult"></div>
 </div>
 </div>
-<p class="note" data-ar="تنبيه: نتائج هذه الأدوات أولية وليست تحقيقًا أمنيًا أو تقريرًا موثوقًا عن صاحب الرقم أو الحساب. لا تدخل كلمات مرور أو رموز تحقق." data-en="Notice: These are basic checks, not a security investigation or verified identity report. Never enter passwords or verification codes.">تنبيه: نتائج هذه الأدوات أولية وليست تحقيقًا أمنيًا أو تقريرًا موثوقًا عن صاحب الرقم أو الحساب. لا تدخل كلمات مرور أو رموز تحقق.</p>
+<p class="note">نتائج هذه الأدوات أولية وليست تحقيقًا أمنيًا أو تقريرًا موثوقًا عن صاحب الرقم أو الحساب.</p>
 </section>
 
 <section id="safe">
 <div class="section-head">
 <h2>GEDAWY SAFE</h2>
-<p data-ar="خطوات رسمية لحماية أجهزتك وحساباتك." data-en="Official steps to protect your devices and accounts.">خطوات رسمية لحماية أجهزتك وحساباتك.</p>
+<p>خطوات رسمية لحماية أجهزتك وحساباتك.</p>
 </div>
 <div class="grid">
 <div class="card">
-<h3 data-ar="📍 العثور على Android" data-en="📍 Find an Android">📍 العثور على Android</h3>
-<p data-ar="استخدم خدمة Google الرسمية المرتبطة بحساب مالك الجهاز." data-en="Use Google's official service associated with the device owner's account.">استخدم خدمة Google الرسمية المرتبطة بحساب مالك الجهاز.</p>
+<h3>📍 العثور على Android</h3>
+<p>استخدم خدمة Google الرسمية المرتبطة بحساب مالك الجهاز.</p>
 <a class="btn" href="https://android.com/find" target="_blank" rel="noopener">Google Find Hub ↗</a>
 </div>
 <div class="card">
-<h3 data-ar="📍 العثور على iPhone" data-en="📍 Find an iPhone">📍 العثور على iPhone</h3>
-<p data-ar="استخدم خدمة Apple الرسمية عبر حساب Apple الخاص بك." data-en="Use Apple's official service with your Apple Account.">استخدم خدمة Apple الرسمية عبر حساب Apple الخاص بك.</p>
+<h3>📍 العثور على iPhone</h3>
+<p>استخدم خدمة Apple الرسمية عبر حساب Apple الخاص بك.</p>
 <a class="btn" href="https://www.icloud.com/find" target="_blank" rel="noopener">Apple Find Devices ↗</a>
 </div>
 <div class="card">
-<h3 data-ar="🔐 تأمين الحسابات" data-en="🔐 Secure accounts">🔐 تأمين الحسابات</h3>
-<p data-ar="غيّر كلمات المرور، فعّل المصادقة الثنائية، وسجّل الخروج من الجلسات غير المعروفة." data-en="Change passwords, enable two-factor authentication and sign out unknown sessions.">غيّر كلمات المرور، فعّل المصادقة الثنائية، وسجّل الخروج من الجلسات غير المعروفة.</p>
+<h3>🔐 تأمين الحسابات</h3>
+<p>غيّر كلمات المرور، فعّل المصادقة الثنائية، وسجّل الخروج من الجلسات غير المعروفة.</p>
 </div>
 </div>
 </section>
 
 <section id="plans">
 <div class="section-head">
-<h2 data-ar="خطط الاستخدام" data-en="Access plans">خطط الاستخدام</h2>
-<p data-ar="تصور أولي لنظام مجاني ومدفوع؛ الدفع والاشتراكات غير مفعّلة بعد." data-en="Initial free and paid plan concept; billing is not enabled yet.">تصور أولي لنظام مجاني ومدفوع؛ الدفع والاشتراكات غير مفعّلة بعد.</p>
+<h2>خطط الاستخدام</h2>
+<p>تصور أولي لنظام مجاني ومدفوع؛ الدفع والاشتراكات غير مفعّلة بعد.</p>
 </div>
 <div class="grid">
-<div class="card"><span class="pill" data-ar="ابدأ مجانًا" data-en="START FREE">ابدأ مجانًا</span><h3 data-ar="الخطة المجانية" data-en="Free plan">الخطة المجانية</h3><p data-ar="وصول أساسي للخدمات والأدوات المتاحة." data-en="Basic access to available services and tools.">وصول أساسي للخدمات والأدوات المتاحة.</p></div>
-<div class="card"><span class="pill" data-ar="مزايا إضافية" data-en="MORE FEATURES">مزايا إضافية</span><h3 data-ar="الخطة المدفوعة" data-en="Paid plan">الخطة المدفوعة</h3><p data-ar="حدود استخدام أعلى ومزايا متقدمة عند اكتمال ربط الخدمات." data-en="Higher usage limits and advanced features once integrations are complete.">حدود استخدام أعلى ومزايا متقدمة عند اكتمال ربط الخدمات.</p></div>
-<div class="card"><span class="pill" data-ar="إدارة المنصة" data-en="PLATFORM CONTROL">إدارة المنصة</span><h3 data-ar="لوحة الإدارة" data-en="Admin dashboard">لوحة الإدارة</h3><p data-ar="مخطط لإدارة المستخدمين والمحتوى والاشتراكات والبلاغات. تتطلب قاعدة بيانات وتسجيل دخول آمن." data-en="Planned user, content, subscription and report management. Requires a database and secure authentication.">مخطط لإدارة المستخدمين والمحتوى والاشتراكات والبلاغات. تتطلب قاعدة بيانات وتسجيل دخول آمن.</p></div>
+<div class="card"><span class="pill">ابدأ مجانًا</span><h3>الخطة المجانية</h3><p>وصول أساسي للخدمات والأدوات المتاحة.</p></div>
+<div class="card"><span class="pill">مزايا إضافية</span><h3>الخطة المدفوعة</h3><p>حدود استخدام أعلى ومزايا متقدمة عند اكتمال ربط الخدمات.</p></div>
+<div class="card"><span class="pill">إدارة المنصة</span><h3>لوحة الإدارة</h3><p>مخطط لإدارة المستخدمين والمحتوى والاشتراكات والبلاغات.</p></div>
 </div>
 </section>
 
 <footer>
 <div class="wrap">
 <b>GEDAWY AI 2026</b>
-<p data-ar="نسخة الواجهة الأولية. تم إعداد ربط تسجيل الحسابات عبر Supabase؛ يلزم اختبار الاتصال. الخادم والذكاء الاصطناعي والبوتات والدفع تحتاج إلى تكامل مستقل." data-en="Frontend starter version. Supabase authentication integration is configured but connection must be tested. Backend, AI, bots and payments require separate integrations.">
-نسخة الواجهة الأولية. تم إعداد ربط تسجيل الحسابات عبر Supabase؛ يلزم اختبار الاتصال. الخادم والذكاء الاصطناعي والبوتات والدفع تحتاج إلى تكامل مستقل.
-</p>
+<p>نسخة المنصة التجريبية. الحسابات عبر Supabase والمساعد الذكي عبر Gemini من خلال Edge Function.</p>
 <span>© 2026 GEDAWY AI</span>
 </div>
 </footer>
-
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
@@ -335,306 +345,289 @@ onerror="window.supabaseCdnFailed=true"></script>
 <script>
 "use strict";
 
-const SUPABASE_URL = "https://nsfgzvbapdnauwivedfh.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fbNLl6VgtNuD-o7WuuSLEw_s55RztQB";
+const SUPABASE_URL="https://nsfgzvbapdnauwivedfh.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_fbNLl6VgtNuD-o7WuuSLEw_s55RztQB";
 
-let supabaseClient = null;
-let language = "ar";
+let supabaseClient=null;
+let language="ar";
+let chatHistory=[];
+let sending=false;
 
-const statusEl = document.getElementById("authStatus");
+const statusEl=document.getElementById("authStatus");
+const chatMessages=document.getElementById("chatMessages");
+const chatStatus=document.getElementById("chatStatus");
+const chatInput=document.getElementById("chatInput");
+const sendChat=document.getElementById("sendChat");
 
 function authMessage(ar,en){
-if(statusEl) statusEl.textContent = language === "ar" ? ar : en;
+if(statusEl)statusEl.textContent=language==="ar"?ar:en;
 }
 
 function show(id,msg){
-const el = document.getElementById(id);
-if(!el) return;
-el.style.display = "block";
-el.textContent = msg;
+const el=document.getElementById(id);
+if(!el)return;
+el.style.display="block";
+el.textContent=msg;
 }
 
 function setLang(lang){
-language = lang;
-document.documentElement.lang = lang;
-document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-document.querySelectorAll("[data-ar]").forEach(el=>{
-const value = el.getAttribute("data-" + lang);
-if(value !== null) el.innerHTML = value;
-});
-
-document.getElementById("langBtn").textContent =
-lang === "ar" ? "English" : "العربية";
+language=lang;
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";
 }
 
 document.getElementById("langBtn").addEventListener("click",()=>{
-setLang(language === "ar" ? "en" : "ar");
+setLang(language==="ar"?"en":"ar");
 });
 
 function checkPhone(){
-const raw = document.getElementById("phone").value.trim();
-
-if(!raw){
-show("phoneResult",language === "ar" ? "اكتب رقمًا أولًا." : "Enter a number first.");
-return;
-}
-
-const cleaned = raw.replace(/[\s().-]/g,"");
-
+const raw=document.getElementById("phone").value.trim();
+if(!raw){show("phoneResult","اكتب رقمًا أولًا.");return;}
+const cleaned=raw.replace(/[\s().-]/g,"");
 if(!/^\+?[0-9]{7,15}$/.test(cleaned)){
-show("phoneResult",language === "ar" ? "صيغة الرقم غير واضحة. استخدم رمز الدولة مثل +20." : "Number format looks invalid. Include country code, e.g. +20.");
+show("phoneResult","صيغة الرقم غير واضحة. استخدم رمز الدولة مثل +20.");
 return;
 }
-
-let code = "";
-
+let code="";
 if(cleaned.startsWith("+")){
-const digits = cleaned.slice(1);
-
-if(digits.startsWith("20")) code = "مصر (+20)";
-else if(digits.startsWith("1")) code = "منطقة خطة الترقيم +1 (تشمل دولًا متعددة)";
-else if(digits.startsWith("44")) code = "المملكة المتحدة (+44)";
-else if(digits.startsWith("971")) code = "الإمارات (+971)";
-else code = "رمز دولي موجود؛ يلزم تحليل متخصص لتحديد الدولة بدقة";
+const digits=cleaned.slice(1);
+if(digits.startsWith("20"))code="مصر (+20)";
+else if(digits.startsWith("1"))code="منطقة خطة الترقيم +1";
+else if(digits.startsWith("44"))code="المملكة المتحدة (+44)";
+else if(digits.startsWith("971"))code="الإمارات (+971)";
+else code="رمز دولي موجود؛ يلزم تحليل متخصص لتحديد الدولة بدقة";
 }
-
-show("phoneResult",
-(language === "ar" ? "الرقم يبدو بصيغة صحيحة. " : "Number format looks plausible. ") +
-(code ? (language === "ar" ? "رمز الدولة: " : "Country code: ") + code + ". " : "") +
-(language === "ar" ? "هذا لا يؤكد ملكية الرقم ولا يكشف هوية صاحبه أو موقعه." : "This does not verify ownership or reveal the owner's identity or location.")
-);
+show("phoneResult","الرقم يبدو بصيغة صحيحة. "+(code?"رمز الدولة: "+code+". ":"")+"هذا لا يؤكد ملكية الرقم ولا يكشف هوية صاحبه أو موقعه.");
 }
 
 function checkUrl(){
-let raw = document.getElementById("url").value.trim();
-
-if(!raw){
-show("urlResult",language === "ar" ? "اكتب رابطًا أولًا." : "Enter a URL first.");
-return;
-}
-
+let raw=document.getElementById("url").value.trim();
+if(!raw){show("urlResult","اكتب رابطًا أولًا.");return;}
 try{
-if(!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
-
-const u = new URL(raw);
-const host = u.hostname.toLowerCase();
-
-const suspicious =
-u.protocol !== "https:" ||
-host.includes("xn--") ||
-/\d{1,3}(\.\d{1,3}){3}/.test(host) ||
-host.split(".").length > 5;
-
-const message =
-(language === "ar" ? "النطاق: " : "Domain: ") + host +
-" | " +
-(language === "ar" ? "البروتوكول: " : "Protocol: ") + u.protocol +
-" | " +
-(language === "ar" ? "مؤشر مبدئي: " : "Basic indicator: ") +
-(suspicious
-? (language === "ar" ? "يحتاج حذرًا إضافيًا" : "Use extra caution")
-: (language === "ar" ? "لا توجد علامة شكلية واضحة" : "No obvious formatting flag")
-) +
-". " +
-(language === "ar"
-? "هذا الفحص لا يثبت أن الموقع آمن أو خبيث. لا تفتح روابط مجهولة ولا تدخل بياناتك."
-: "This check cannot prove a site is safe or malicious. Do not open unknown links or enter credentials."
-);
-
-show("urlResult",message);
-
+if(!/^https?:\/\//i.test(raw))raw="https://"+raw;
+const u=new URL(raw);
+const host=u.hostname.toLowerCase();
+const suspicious=u.protocol!=="https:"||host.includes("xn--")||/\d{1,3}(\.\d{1,3}){3}/.test(host)||host.split(".").length>5;
+show("urlResult","النطاق: "+host+" | البروتوكول: "+u.protocol+" | "+(suspicious?"يحتاج حذرًا إضافيًا":"لا توجد علامة شكلية واضحة")+". هذا الفحص لا يثبت أن الموقع آمن أو خبيث.");
 }catch(error){
-show("urlResult",language === "ar" ? "تعذر قراءة الرابط." : "Could not parse URL.");
+show("urlResult","تعذر قراءة الرابط.");
 }
-}
-
-function getRedirectUrl(){
-return window.location.origin + window.location.pathname;
 }
 
 function showAccount(user){
-const bar = document.getElementById("accountBar");
-
+const bar=document.getElementById("accountBar");
 if(user){
-document.getElementById("accountEmail").textContent = user.email || "—";
+document.getElementById("accountEmail").textContent=user.email||"—";
 bar.classList.remove("hidden");
 }else{
 bar.classList.add("hidden");
-document.getElementById("accountEmail").textContent = "";
+document.getElementById("accountEmail").textContent="";
 }
+updateChatAccess(!!user);
 }
 
 function setButtonLoading(button,loading,arText,enText){
-button.disabled = loading;
-button.textContent = loading
-? (language === "ar" ? "جاري التنفيذ..." : "Please wait...")
-: (language === "ar" ? arText : enText);
+button.disabled=loading;
+button.textContent=loading?(language==="ar"?"جاري التنفيذ...":"Please wait..."):(language==="ar"?arText:enText);
+}
+
+function updateChatAccess(signedIn){
+chatInput.disabled=!signedIn;
+sendChat.disabled=!signedIn||sending;
+document.getElementById("clearChat").disabled=sending;
+chatStatus.textContent=signedIn
+?"المساعد جاهز. اكتب رسالتك وابدأ المحادثة."
+:"سجّل الدخول أولاً لاستخدام المساعد الذكي.";
+if(!signedIn)chatInput.placeholder="سجّل الدخول أولاً لاستخدام المساعد...";
+else chatInput.placeholder="اكتب رسالتك هنا...";
+}
+
+function addMessage(role,text){
+const item=document.createElement("div");
+item.className="message "+role;
+const label=document.createElement("small");
+label.textContent=role==="user"?"أنت":role==="ai"?"GEDAWY AI":"النظام";
+const content=document.createElement("div");
+content.textContent=text;
+item.appendChild(label);
+item.appendChild(content);
+chatMessages.appendChild(item);
+chatMessages.scrollTop=chatMessages.scrollHeight;
+}
+
+async function sendMessage(){
+if(sending)return;
+if(!supabaseClient){
+chatStatus.textContent="نظام الحسابات لم يجهز بعد.";
+return;
+}
+const {data:sessionData}=await supabaseClient.auth.getSession();
+if(!sessionData.session){
+chatStatus.textContent="سجّل الدخول أولاً لاستخدام المساعد.";
+return;
+}
+const message=chatInput.value.trim();
+if(!message)return;
+if(message.length>4000){
+chatStatus.textContent="الرسالة طويلة جدًا. الحد الأقصى 4000 حرف.";
+return;
+}
+
+chatInput.value="";
+addMessage("user",message);
+chatHistory.push({role:"user",content:message});
+if(chatHistory.length>20)chatHistory=chatHistory.slice(-20);
+
+sending=true;
+sendChat.disabled=true;
+chatStatus.textContent="GEDAWY AI يفكر الآن...";
+
+try{
+const {data,error}=await supabaseClient.functions.invoke("swift-responder",{
+body:{messages:chatHistory}
+});
+if(error)throw error;
+if(!data||!data.success||typeof data.reply!=="string"){
+throw new Error(data?.error||"لم يصل رد صحيح من المساعد.");
+}
+addMessage("ai",data.reply);
+chatHistory.push({role:"model",content:data.reply});
+if(chatHistory.length>20)chatHistory=chatHistory.slice(-20);
+chatStatus.textContent="تم استلام الرد بنجاح.";
+}catch(error){
+console.error("GEDAWY chat error:",error);
+chatStatus.textContent="تعذر الاتصال بالمساعد: "+(error.message||"خطأ غير معروف");
+chatHistory.pop();
+chatInput.value=message;
+}finally{
+sending=false;
+sendChat.disabled=false;
+chatInput.focus();
+}
+}
+
+sendChat.addEventListener("click",sendMessage);
+chatInput.addEventListener("keydown",event=>{
+if(event.key==="Enter"&&!event.shiftKey){
+event.preventDefault();
+sendMessage();
+}
+});
+
+document.getElementById("clearChat").addEventListener("click",()=>{
+if(sending)return;
+chatHistory=[];
+chatMessages.innerHTML="";
+addMessage("ai","أهلاً بيك! أنا مساعدك الذكي. اسألني عن أي حاجة أقدر أساعدك فيها.");
+chatStatus.textContent="تم مسح المحادثة.";
+});
+
+function getRedirectUrl(){
+return window.location.origin+window.location.pathname;
 }
 
 function initializeAuth(){
+const signupBtn=document.getElementById("signupBtn");
+const loginBtn=document.getElementById("loginBtn");
+const logoutBtn=document.getElementById("logoutBtn");
 
-const signupBtn = document.getElementById("signupBtn");
-const loginBtn = document.getElementById("loginBtn");
-const logoutBtn = document.getElementById("logoutBtn");
-
-if(!window.supabase || typeof window.supabase.createClient !== "function"){
-signupBtn.disabled = true;
-loginBtn.disabled = true;
-logoutBtn.disabled = true;
-
-authMessage(
-"تعذر تحميل مكتبة الحسابات. تأكد من اتصال الإنترنت ثم حدّث الصفحة.",
-"Authentication library failed to load. Check your internet connection and refresh."
-);
+if(!window.supabase||typeof window.supabase.createClient!=="function"){
+signupBtn.disabled=true;
+loginBtn.disabled=true;
+logoutBtn.disabled=true;
+authMessage("تعذر تحميل مكتبة الحسابات. تأكد من اتصال الإنترنت ثم حدّث الصفحة.","Authentication library failed to load.");
+updateChatAccess(false);
 return;
 }
 
 try{
-supabaseClient = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_PUBLISHABLE_KEY
-);
+supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 }catch(error){
-authMessage(
-"تعذر تهيئة نظام الحسابات: " + error.message,
-"Could not initialize authentication: " + error.message
-);
+authMessage("تعذر تهيئة نظام الحسابات: "+error.message,"Could not initialize authentication: "+error.message);
 return;
 }
 
 signupBtn.addEventListener("click",async()=>{
-
-const email = document.getElementById("signupEmail").value.trim();
-const password = document.getElementById("signupPassword").value;
-
-if(!email || !password){
-authMessage("اكتب البريد الإلكتروني وكلمة المرور.","Enter your email and password.");
-return;
-}
-
-if(password.length < 6){
-authMessage("كلمة المرور لازم تكون 6 أحرف على الأقل.","Password must be at least 6 characters.");
-return;
-}
-
+const email=document.getElementById("signupEmail").value.trim();
+const password=document.getElementById("signupPassword").value;
+if(!email||!password){authMessage("اكتب البريد الإلكتروني وكلمة المرور.","Enter your email and password.");return;}
+if(password.length<6){authMessage("كلمة المرور لازم تكون 6 أحرف على الأقل.","Password must be at least 6 characters.");return;}
 setButtonLoading(signupBtn,true,"إنشاء الحساب","Sign up");
 authMessage("جاري إنشاء الحساب...","Creating your account...");
-
 try{
-const {data,error} = await supabaseClient.auth.signUp({
-email:email,
-password:password,
-options:{
-emailRedirectTo:getRedirectUrl()
-}
+const {data,error}=await supabaseClient.auth.signUp({
+email,password,options:{emailRedirectTo:getRedirectUrl()}
 });
-
-if(error) throw error;
-
+if(error)throw error;
 if(data.session){
 showAccount(data.user);
 authMessage("تم إنشاء الحساب وتسجيل الدخول بنجاح.","Account created and signed in successfully.");
 }else{
-authMessage(
-"تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتحها لتأكيد الحساب ثم سجّل الدخول.",
-"A confirmation email has been sent. Confirm your email, then sign in."
-);
+authMessage("تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتحها لتأكيد الحساب ثم سجّل الدخول.","Confirmation email sent. Confirm your email, then sign in.");
 }
-
 }catch(error){
-authMessage("تعذر إنشاء الحساب: " + error.message,"Sign-up failed: " + error.message);
+authMessage("تعذر إنشاء الحساب: "+error.message,"Sign-up failed: "+error.message);
 }finally{
 setButtonLoading(signupBtn,false,"إنشاء الحساب","Sign up");
 }
-
 });
 
 loginBtn.addEventListener("click",async()=>{
-
-const email = document.getElementById("loginEmail").value.trim();
-const password = document.getElementById("loginPassword").value;
-
-if(!email || !password){
-authMessage("اكتب البريد الإلكتروني وكلمة المرور.","Enter your email and password.");
-return;
-}
-
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+if(!email||!password){authMessage("اكتب البريد الإلكتروني وكلمة المرور.","Enter your email and password.");return;}
 setButtonLoading(loginBtn,true,"دخول","Sign in");
 authMessage("جاري تسجيل الدخول...","Signing in...");
-
 try{
-const {data,error} = await supabaseClient.auth.signInWithPassword({
-email:email,
-password:password
-});
-
-if(error) throw error;
-
+const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+if(error)throw error;
 showAccount(data.user);
 authMessage("تم تسجيل الدخول بنجاح.","Signed in successfully.");
-
 }catch(error){
-authMessage("تعذر تسجيل الدخول: " + error.message,"Sign-in failed: " + error.message);
+authMessage("تعذر تسجيل الدخول: "+error.message,"Sign-in failed: "+error.message);
 }finally{
 setButtonLoading(loginBtn,false,"دخول","Sign in");
 }
-
 });
 
 logoutBtn.addEventListener("click",async()=>{
-
-logoutBtn.disabled = true;
-
+logoutBtn.disabled=true;
 try{
-const {error} = await supabaseClient.auth.signOut();
-
-if(error) throw error;
-
+const {error}=await supabaseClient.auth.signOut();
+if(error)throw error;
 showAccount(null);
+chatHistory=[];
 authMessage("تم تسجيل الخروج.","You have signed out.");
-
 }catch(error){
-authMessage("تعذر تسجيل الخروج: " + error.message,"Sign-out failed: " + error.message);
+authMessage("تعذر تسجيل الخروج: "+error.message,"Sign-out failed: "+error.message);
 }finally{
-logoutBtn.disabled = false;
+logoutBtn.disabled=false;
 }
-
 });
 
 supabaseClient.auth.getSession().then(({data,error})=>{
-
 if(error){
-authMessage("تعذر قراءة حالة الحساب: " + error.message,"Could not read session: " + error.message);
+authMessage("تعذر قراءة حالة الحساب: "+error.message,"Could not read session: "+error.message);
 return;
 }
-
-showAccount(data.session?.user || null);
-
+showAccount(data.session?.user||null);
 authMessage(
-data.session ? "أنت مسجل الدخول بالفعل." : "نظام الحسابات جاهز. يمكنك إنشاء حساب أو تسجيل الدخول.",
-data.session ? "You are already signed in." : "Authentication is ready. Create an account or sign in."
+data.session?"أنت مسجل الدخول بالفعل.":"نظام الحسابات جاهز. يمكنك إنشاء حساب أو تسجيل الدخول.",
+data.session?"You are already signed in.":"Authentication is ready."
 );
-
 }).catch(error=>{
-authMessage("خطأ في الاتصال: " + error.message,"Connection error: " + error.message);
+authMessage("خطأ في الاتصال: "+error.message,"Connection error: "+error.message);
 });
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-
-showAccount(session?.user || null);
-
-if(event === "SIGNED_IN") authMessage("تم تسجيل الدخول.","Signed in.");
-if(event === "SIGNED_OUT") authMessage("تم تسجيل الخروج.","Signed out.");
-
+showAccount(session?.user||null);
+if(event==="SIGNED_IN")authMessage("تم تسجيل الدخول.","Signed in.");
+if(event==="SIGNED_OUT")authMessage("تم تسجيل الخروج.","Signed out.");
 });
-
 }
 
-document.addEventListener("DOMContentLoaded",initializeAuth);
 initializeAuth();
-
 </script>
-
 </body>
 </html>
