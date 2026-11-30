@@ -1,68 +1,93 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07152f">
-<title>GEDAWY AI | مساعدك الذكي</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07142f">
+<title>GEDAWY AI 2026 | Smart Assistant Platform</title>
 <style>
-:root{--navy:#07152f;--blue:#1769ff;--sky:#63c7ff;--white:#f7faff;--muted:#a9b8d2}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Tahoma,sans-serif;background:linear-gradient(135deg,#061126,#0b2450 60%,#07152f);color:var(--white);min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px max(5%,calc((100% - 1100px)/2));border-bottom:1px solid #ffffff18;gap:12px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:800;letter-spacing:1px}.logo span{color:var(--sky)}
-button,.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;text-decoration:none}
-.lang{background:#ffffff14;border:1px solid #ffffff30}
-main{max-width:1100px;margin:auto;padding:55px 22px}.hero{text-align:center;padding:45px 0 55px}
-.tag{display:inline-block;color:var(--sky);background:#63c7ff16;border:1px solid #63c7ff44;padding:8px 14px;border-radius:30px}
-h1{font-size:clamp(34px,6vw,62px);margin:20px 0 12px}.hero p{color:var(--muted);font-size:18px;line-height:1.8;max-width:680px;margin:0 auto 25px}
-.section-title{text-align:center;margin:20px 0 25px;font-size:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#ffffff0b;border:1px solid #ffffff1c;border-radius:18px;padding:22px;min-height:150px;box-shadow:0 10px 35px #0002}
-.card h3{margin:0 0 10px;color:#fff}.card p{color:var(--muted);line-height:1.7;margin:0}
-.price{font-size:27px;color:var(--sky);font-weight:bold;margin:12px 0}
-footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px solid #ffffff18;margin-top:50px}
-#notice{margin:18px auto 0;color:var(--sky);min-height:22px}
-@media(max-width:600px){header{padding:16px}.hero{padding-top:30px}main{padding:30px 16px}}
+:root{--bg:#071226;--panel:#0d1d3b;--panel2:#10264b;--blue:#2563eb;--cyan:#38bdf8;--white:#f4f8ff;--muted:#a9b9d5;--line:#20395f;--gold:#d4af37}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#142d58 0,transparent 34%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65}
+a{color:var(--cyan);text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#071226eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.brand{font-weight:900;letter-spacing:1px;font-size:21px}.brand span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:var(--muted)}nav a{color:var(--muted)}nav a:hover{color:white}
+button,.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(120deg,var(--blue),#167bbd);color:white;font-weight:750;cursor:pointer;display:inline-block}
+button.secondary,.btn.secondary{background:#14294c;border:1px solid #34527e}.lang{padding:8px 12px}
+.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.12;margin:12px 0}h1 em{font-style:normal;color:var(--cyan)}.lead{color:var(--muted);max-width:680px;font-size:17px}
+.hero-card,.card,.toolbox,.panel{background:linear-gradient(145deg,#10264a,#0b1933);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 40px #0002}
+.orb{width:210px;height:210px;margin:10px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2563eb 0,#102b61 48%,#08152d 72%);box-shadow:0 0 65px #2563eb55;border:1px solid #4e8cff66;font-size:36px;font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#0a1830;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:center}.stat b{display:block;font-size:19px;color:var(--cyan)}
+section{padding:40px 0}.section-head{margin-bottom:20px}.section-head h2{font-size:29px;margin:0 0 5px}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card h3{margin:8px 0}.card p{color:var(--muted);font-size:14px}.icon{font-size:25px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;gap:8px;margin:12px 0}.field input{flex:1;min-width:0}.input,textarea{width:100%;background:#07152c;color:white;border:1px solid #29466f;border-radius:12px;padding:13px;font:inherit;outline:none}.input:focus,textarea:focus{border-color:var(--cyan)}
+.result{display:none;background:#07152c;border:1px solid #29466f;border-radius:12px;padding:13px;margin-top:12px;color:var(--muted);overflow-wrap:anywhere}.note{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;background:#112c51;color:#9bdcff;padding:5px 10px;border-radius:99px;font-size:12px}
+.feature-list{padding:0 20px;color:var(--muted)}.feature-list li{margin:7px 0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+[dir="ltr"] .field{direction:ltr}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.grid{grid-template-columns:1fr 1fr}.tools{grid-template-columns:1fr}nav{display:none}.orb{width:160px;height:160px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.nav{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">GEDAWY <span>AI</span></div>
-  <button class="lang" id="langBtn" onclick="toggleLang()">English</button>
-</header>
-<main>
-  <section class="hero">
-    <span class="tag" data-ar="منصتك الذكية في مكان واحد" data-en="Your smart platform in one place">منصتك الذكية في مكان واحد</span>
-    <h1 data-ar="خلّي الذكاء الاصطناعي يشتغل معاك" data-en="Make AI work with you">خلّي الذكاء الاصطناعي يشتغل معاك</h1>
-    <p data-ar="GEDAWY AI منصة مساعدة ذكية تجمع أدوات الدراسة والرياضة والإدارة وصناعة المحتوى في تجربة واحدة بسيطة." data-en="GEDAWY AI brings study, sports, management and content tools together in one simple experience.">GEDAWY AI منصة مساعدة ذكية تجمع أدوات الدراسة والرياضة والإدارة وصناعة المحتوى في تجربة واحدة بسيطة.</p>
-    <a class="btn" href="#services" data-ar="اكتشف الخدمات" data-en="Explore services">اكتشف الخدمات</a>
-    <div id="notice"></div>
-  </section>
-  <h2 class="section-title" id="services" data-ar="خدمات المنصة" data-en="Platform services">خدمات المنصة</h2>
-  <section class="grid">
-    <article class="card"><h3 data-ar="🎓 مساعد الدراسة" data-en="🎓 Study assistant">🎓 مساعد الدراسة</h3><p data-ar="تنظيم المذاكرة، تبسيط المعلومات، إعداد الملخصات والأسئلة." data-en="Study planning, explanations, summaries and practice questions.">تنظيم المذاكرة، تبسيط المعلومات، إعداد الملخصات والأسئلة.</p></article>
-    <article class="card"><h3 data-ar="🏅 الأكاديمية الرياضية" data-en="🏅 Sports academy">🏅 الأكاديمية الرياضية</h3><p data-ar="محتوى تدريبي وتعليمي في علوم الرياضة واللياقة." data-en="Training and learning content for sports science and fitness.">محتوى تدريبي وتعليمي في علوم الرياضة واللياقة.</p></article>
-    <article class="card"><h3 data-ar="📋 الإدارة الرياضية" data-en="📋 Sports management">📋 الإدارة الرياضية</h3><p data-ar="المساعدة في تنظيم البطولات والجداول والمهام الإدارية." data-en="Help organizing tournaments, schedules and admin tasks.">المساعدة في تنظيم البطولات والجداول والمهام الإدارية.</p></article>
-    <article class="card"><h3 data-ar="✨ صناعة المحتوى" data-en="✨ Content creation">✨ صناعة المحتوى</h3><p data-ar="أفكار منشورات ونصوص تسويقية وخطط محتوى." data-en="Post ideas, marketing copy and content plans.">أفكار منشورات ونصوص تسويقية وخطط محتوى.</p></article>
-    <article class="card"><h3 data-ar="🤖 المساعد الذكي" data-en="🤖 Smart assistant">🤖 المساعد الذكي</h3><p data-ar="واجهة موحدة للوصول إلى أدوات المساعدة الذكية." data-en="A unified interface for smart assistance tools.">واجهة موحدة للوصول إلى أدوات المساعدة الذكية.</p></article>
-    <article class="card"><h3 data-ar="📱 أدوات رقمية" data-en="📱 Digital tools">📱 أدوات رقمية</h3><p data-ar="أدوات عملية تساعدك في إنجاز مهامك اليومية." data-en="Practical tools to help with everyday tasks.">أدوات عملية تساعدك في إنجاز everyday tasks.</p></article>
-  </section>
-  <h2 class="section-title" data-ar="خطط الاستخدام" data-en="Plans">خطط الاستخدام</h2>
-  <section class="grid">
-    <article class="card"><h3 data-ar="الخطة المجانية" data-en="Free plan">الخطة المجانية</h3><div class="price" data-ar="مجانا" data-en="Free">مجانا</div><p data-ar="للتجربة والتعرف على خدمات GEDAWY AI." data-en="Try the platform and explore its services.">للتجربة والتعرف على خدمات GEDAWY AI.</p></article>
-    <article class="card"><h3 data-ar="الخطة المدفوعة" data-en="Premium plan">الخطة المدفوعة</h3><div class="price" data-ar="قريبًا" data-en="Coming soon">قريبًا</div><p data-ar="مزايا واستخدامات إضافية سيتم الإعلان عنها لاحقًا." data-en="More features and usage options will be announced soon.">مزايا واستخدامات إضافية سيتم الإعلان عنها لاحقًا.</p></article>
-  </section>
+<header><div class="wrap nav"><div class="brand">GEDAWY <span>AI</span> <small style="font-size:10px;color:#9bb1d0">2026</small></div>
+<nav><a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a><a href="#scanner" data-ar="فحص الهوية والروابط" data-en="ID & Link Scanner">فحص الهوية والروابط</a><a href="#safe" data-ar="الحماية" data-en="Safety">الحماية</a><a href="#plans" data-ar="الخطط" data-en="Plans">الخطط</a></nav>
+<button class="secondary lang" id="langBtn">English</button></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="eyebrow" data-ar="منصة ذكية واحدة • للطلاب والرياضيين وصناع المحتوى" data-en="ONE SMART PLATFORM • FOR STUDENTS, ATHLETES & CREATORS">منصة ذكية واحدة • للطلاب والرياضيين وصناع المحتوى</div>
+<h1 data-ar="طوّر يومك مع <em>GEDAWY AI</em>" data-en="Upgrade your day with <em>GEDAWY AI</em>">طوّر يومك مع <em>GEDAWY AI</em></h1>
+<p class="lead" data-ar="مساعدك الذكي للتعلّم والرياضة والإدارة وصناعة المحتوى والأمان الرقمي — في مكان واحد وبواجهة عربية وإنجليزية." data-en="Your smart companion for learning, sports, management, content creation and digital safety — in one Arabic and English platform.">مساعدك الذكي للتعلّم والرياضة والإدارة وصناعة المحتوى والأمان الرقمي — في مكان واحد وبواجهة عربية وإنجليزية.</p>
+<a class="btn" href="#services" data-ar="اكتشف الخدمات" data-en="Explore services">اكتشف الخدمات</a> <a class="btn secondary" href="#scanner" data-ar="جرّب أدوات الفحص" data-en="Try scanners">جرّب أدوات الفحص</a>
+<div class="stats"><div class="stat"><b>AI</b><span data-ar="مساعد ذكي" data-en="AI assistant">مساعد ذكي</span></div><div class="stat"><b>AR / EN</b><span data-ar="لغتان" data-en="Bilingual">لغتان</span></div><div class="stat"><b>2026</b><span data-ar="نسخة البداية" data-en="Launch edition">نسخة البداية</span></div></div></div>
+<div class="hero-card"><div class="orb">G<span style="color:#8bdcff">AI</span></div><div style="text-align:center"><span class="pill">SMART • SECURE • SIMPLE</span><h3>GEDAWY AI</h3><p class="note" data-ar="بوابتك الرقمية للتعلّم والإنجاز" data-en="Your digital gateway to learning and achievement">بوابتك الرقمية للتعلّم والإنجاز</p></div></div></div>
+
+<section id="services"><div class="section-head"><h2 data-ar="منظومة الخدمات" data-en="Platform services">منظومة الخدمات</h2><p data-ar="كل أدواتك الأساسية في لوحة واحدة قابلة للتطوير." data-en="Your essential tools in one expandable dashboard.">كل أدواتك الأساسية في لوحة واحدة قابلة للتطوير.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">🤖</div><h3 data-ar="المساعد الذكي" data-en="AI Assistant">المساعد الذكي</h3><p data-ar="مركز محادثة لمساعدتك في الأسئلة والأفكار والمهام. يتطلب ربط خدمة ذكاء اصطناعي وخادم خلفي." data-en="A chat hub for questions, ideas and tasks. Requires an AI provider and backend integration.">مركز محادثة لمساعدتك في الأسئلة والأفكار والمهام. يتطلب ربط خدمة ذكاء اصطناعي وخادم خلفي.</p></div>
+<div class="card"><div class="icon">📚</div><h3 data-ar="المساعد الدراسي" data-en="Study Assistant">المساعد الدراسي</h3><p data-ar="تلخيص الدروس، تنظيم المذاكرة، إعداد الأسئلة وخطط المراجعة." data-en="Summaries, study schedules, practice questions and revision plans.">تلخيص الدروس، تنظيم المذاكرة، إعداد الأسئلة وخطط المراجعة.</p></div>
+<div class="card"><div class="icon">🏅</div><h3 data-ar="أكاديمية GEDAWY" data-en="GEDAWY Academy">أكاديمية GEDAWY</h3><p data-ar="علوم الرياضة واللياقة والتدريب والتثقيف الرياضي. لا توجد شهادات عند الإطلاق." data-en="Sports science, fitness, coaching and sports education. No certificates at launch.">علوم الرياضة واللياقة والتدريب والتثقيف الرياضي. لا توجد شهادات عند الإطلاق.</p></div>
+<div class="card"><div class="icon">🏟️</div><h3 data-ar="الإدارة الرياضية" data-en="Sports Management">الإدارة الرياضية</h3><p data-ar="تنظيم البطولات والجداول والفرق والنتائج واللجان والمهام الإدارية." data-en="Manage tournaments, schedules, teams, results, committees and admin tasks.">تنظيم البطولات والجداول والفرق والنتائج واللجان والمهام الإدارية.</p></div>
+<div class="card"><div class="icon">🎬</div><h3 data-ar="صناعة المحتوى" data-en="Content Studio">صناعة المحتوى</h3><p data-ar="أفكار منشورات وسيناريوهات قصيرة وعناوين ووصف وهاشتاجات." data-en="Post ideas, short-form scripts, titles, captions and hashtags.">أفكار منشورات وسيناريوهات قصيرة وعناوين ووصف وهاشتاجات.</p></div>
+<div class="card"><div class="icon">🧰</div><h3 data-ar="الأدوات الرقمية" data-en="Digital Tools">الأدوات الرقمية</h3><p data-ar="مجموعة أدوات إنتاجية وحاسبات ومساعدات يومية قابلة للإضافة." data-en="A growing collection of productivity tools, calculators and daily helpers.">مجموعة أدوات إنتاجية وحاسبات ومساعدات يومية قابلة للإضافة.</p></div>
+<div class="card"><div class="icon">🛡️</div><h3>GEDAWY SAFE</h3><p data-ar="إرشادات استعادة الهاتف المفقود وتأمين الحسابات والإبلاغ عن السرقة والاحتيال." data-en="Guides for recovering lost phones, securing accounts and reporting theft or fraud.">إرشادات استعادة الهاتف المفقود وتأمين الحسابات والإبلاغ عن السرقة والاحتيال.</p></div>
+<div class="card"><div class="icon">🔎</div><h3>GEDAWY ID & LINK SCANNER</h3><p data-ar="فحص آمن للأرقام والروابط ومعلومات النطاق العامة ومؤشرات التصيّد." data-en="Safe phone-number and URL checks, public domain details and phishing indicators.">فحص آمن للأرقام والروابط ومعلومات النطاق العامة ومؤشرات التصيّد.</p></div>
+<div class="card"><div class="icon">📨</div><h3 data-ar="بوت تيليجرام وواتساب" data-en="Telegram & WhatsApp Bot">بوت تيليجرام وواتساب</h3><p data-ar="واجهة موحدة للوصول إلى خدمات المنصة. تحتاج ربط API واستضافة؛ واتساب للأعمال قد يتطلب رسومًا." data-en="A unified entry point to platform services. Requires API and hosting; WhatsApp Business may incur fees.">واجهة موحدة للوصول إلى خدمات المنصة. تحتاج ربط API واستضافة؛ واتساب للأعمال قد يتطلب رسومًا.</p></div>
+</div></section>
+
+<section id="scanner"><div class="section-head"><h2 data-ar="GEDAWY ID & LINK SCANNER" data-en="GEDAWY ID & LINK SCANNER">GEDAWY ID & LINK SCANNER</h2><p data-ar="أدوات أولية محلية في المتصفح — لا تكشف بيانات شخصية خاصة." data-en="Initial browser-side utilities — they do not reveal private personal data.">أدوات أولية محلية في المتصفح — لا تكشف بيانات شخصية خاصة.</p></div>
+<div class="tools">
+<div class="toolbox"><h3 data-ar="📱 فحص رقم هاتف" data-en="📱 Phone number check">📱 فحص رقم هاتف</h3><p class="note" data-ar="يعرض صيغة الرقم ومفتاح الدولة بشكل تقريبي. لا يستخرج اسم المالك أو عنوانه أو موقعه." data-en="Shows a basic number format and country calling code. It does not identify the owner, address or location.">يعرض صيغة الرقم ومفتاح الدولة بشكل تقريبي. لا يستخرج اسم المالك أو عنوانه أو موقعه.</p>
+<div class="field"><input class="input" id="phone" placeholder="+20 1XXXXXXXXX" dir="ltr"><button onclick="checkPhone()" data-ar="افحص" data-en="Check">افحص</button></div><div class="result" id="phoneResult"></div></div>
+<div class="toolbox"><h3 data-ar="🔗 فحص رابط" data-en="🔗 URL check">🔗 فحص رابط</h3><p class="note" data-ar="يحلل شكل الرابط واسم النطاق فقط في هذه النسخة. لا يفتح الرابط ولا يؤكد سلامته." data-en="This version parses the URL and domain only. It does not open the link or certify it as safe.">يحلل شكل الرابط واسم النطاق فقط في هذه النسخة. لا يفتح الرابط ولا يؤكد سلامته.</p>
+<div class="field"><input class="input" id="url" placeholder="https://example.com" dir="ltr"><button onclick="checkUrl()" data-ar="افحص" data-en="Check">افحص</button></div><div class="result" id="urlResult"></div></div>
+</div><p class="note" data-ar="تنبيه: نتائج هذه الأدوات أولية وليست تحقيقًا أمنيًا أو تقريرًا موثوقًا عن صاحب الرقم أو الحساب. لا تدخل كلمات مرور أو رموز تحقق." data-en="Notice: These are basic checks, not a security investigation or verified identity report. Never enter passwords or verification codes.">تنبيه: نتائج هذه الأدوات أولية وليست تحقيقًا أمنيًا أو تقريرًا موثوقًا عن صاحب الرقم أو الحساب. لا تدخل كلمات مرور أو رموز تحقق.</p></section>
+
+<section id="safe"><div class="section-head"><h2>GEDAWY SAFE</h2><p data-ar="خطوات رسمية لحماية أجهزتك وحساباتك." data-en="Official steps to protect your devices and accounts.">خطوات رسمية لحماية أجهزتك وحساباتك.</p></div>
+<div class="grid">
+<div class="card"><h3 data-ar="📍 العثور على Android" data-en="📍 Find an Android">📍 العثور على Android</h3><p data-ar="استخدم خدمة Google الرسمية المرتبطة بحساب مالك الجهاز." data-en="Use Google's official service associated with the device owner's account.">استخدم خدمة Google الرسمية المرتبطة بحساب مالك الجهاز.</p><a class="btn" href="https://android.com/find" target="_blank" rel="noopener">Google Find Hub ↗</a></div>
+<div class="card"><h3 data-ar="📍 العثور على iPhone" data-en="📍 Find an iPhone">📍 العثور على iPhone</h3><p data-ar="استخدم خدمة Apple الرسمية عبر حساب Apple الخاص بك." data-en="Use Apple's official service with your Apple Account.">استخدم خدمة Apple الرسمية عبر حساب Apple الخاص بك.</p><a class="btn" href="https://www.icloud.com/find" target="_blank" rel="noopener">Apple Find Devices ↗</a></div>
+<div class="card"><h3 data-ar="🔐 تأمين الحسابات" data-en="🔐 Secure accounts">🔐 تأمين الحسابات</h3><p data-ar="غيّر كلمات المرور، فعّل المصادقة الثنائية، وسجّل الخروج من الجلسات غير المعروفة." data-en="Change passwords, enable two-factor authentication and sign out unknown sessions.">غيّر كلمات المرور، فعّل المصادقة الثنائية، وسجّل الخروج من الجلسات غير المعروفة.</p></div>
+</div></section>
+
+<section id="plans"><div class="section-head"><h2 data-ar="خطط الاستخدام" data-en="Access plans">خطط الاستخدام</h2><p data-ar="تصور أولي لنظام مجاني ومدفوع؛ الدفع والاشتراكات غير مفعّلة بعد." data-en="Initial free and paid plan concept; billing is not enabled yet.">تصور أولي لنظام مجاني ومدفوع؛ الدفع والاشتراكات غير مفعّلة بعد.</p></div>
+<div class="grid"><div class="card"><span class="pill" data-ar="ابدأ مجانًا" data-en="START FREE">ابدأ مجانًا</span><h3 data-ar="الخطة المجانية" data-en="Free plan">الخطة المجانية</h3><p data-ar="وصول أساسي للخدمات والأدوات المتاحة." data-en="Basic access to available services and tools.">وصول أساسي للخدمات والأدوات المتاحة.</p></div>
+<div class="card"><span class="pill" data-ar="مزايا إضافية" data-en="MORE FEATURES">مزايا إضافية</span><h3 data-ar="الخطة المدفوعة" data-en="Paid plan">الخطة المدفوعة</h3><p data-ar="حدود استخدام أعلى ومزايا متقدمة عند اكتمال ربط الخدمات." data-en="Higher usage limits and advanced features once integrations are complete.">حدود استخدام أعلى ومزايا متقدمة عند اكتمال integrations.</p></div>
+<div class="card"><span class="pill" data-ar="إدارة المنصة" data-en="PLATFORM CONTROL">إدارة المنصة</span><h3 data-ar="لوحة الإدارة" data-en="Admin dashboard">لوحة الإدارة</h3><p data-ar="مخطط لإدارة المستخدمين والمحتوى والاشتراكات والبلاغات. تتطلب قاعدة بيانات وتسجيل دخول آمن." data-en="Planned user, content, subscription and report management. Requires a database and secure authentication.">مخطط لإدارة المستخدمين والمحتوى والاشتراكات والبلاغات. تتطلب قاعدة بيانات وتسجيل دخول آمن.</p></div></div></section>
+<footer><div class="wrap"><b>GEDAWY AI 2026</b><p data-ar="نسخة الواجهة الأولية. يلزم بناء الخادم وقاعدة البيانات وربط الذكاء الاصطناعي والبوتات وتسجيل الدخول والدفع قبل تشغيل الخدمات الفعلية." data-en="Frontend starter version. Backend, database, AI, bots, authentication and payment integrations are required before live services can operate.">نسخة الواجهة الأولية. يلزم بناء الخادم وقاعدة البيانات وربط الذكاء الاصطناعي والبوتات وتسجيل الدخول والدفع قبل تشغيل الخدمات الفعلية.</p><span>© 2026 GEDAWY AI</span></div></footer>
 </main>
-<footer>GEDAWY AI — <span data-ar="مشروع تقني قيد التطوير" data-en="Technology project in development">مشروع تقني قيد التطوير</span></footer>
 <script>
-let english=false;
-function toggleLang(){
- english=!english;
- document.documentElement.lang=english?'en':'ar';
- document.documentElement.dir=english?'ltr':'rtl';
- document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=english?el.dataset.en:el.dataset.ar);
- document.getElementById('langBtn').textContent=english?'العربية':'English';
-}
+let language='ar';
+function setLang(lang){language=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(el=>{const val=el.getAttribute('data-'+lang);if(val!==null)el.innerHTML=val});document.getElementById('langBtn').textContent=lang==='ar'?'English':'العربية'}
+document.getElementById('langBtn').addEventListener('click',()=>setLang(language==='ar'?'en':'ar'));
+function show(id,msg){const el=document.getElementById(id);el.style.display='block';el.textContent=msg}
+function checkPhone(){const raw=document.getElementById('phone').value.trim();if(!raw){show('phoneResult',language==='ar'?'اكتب رقمًا أولًا.':'Enter a number first.');return}
+const cleaned=raw.replace(/[\\s().-]/g,'');if(!/^\\+?[0-9]{7,15}$/.test(cleaned)){show('phoneResult',language==='ar'?'صيغة الرقم غير واضحة. استخدم رمز الدولة مثل +20.':'Number format looks invalid. Include country code, e.g. +20.');return}
+let code='';if(cleaned.startsWith('+')){const digits=cleaned.slice(1);code=digits.startsWith('20')?'مصر (+20)':digits.startsWith('1')?'الولايات المتحدة/كندا (+1)':digits.startsWith('44')?'المملكة المتحدة (+44)':digits.startsWith('971')?'الإمارات (+971)':'رمز دولي موجود؛ يلزم تحليل متخصص لتحديد الدولة بدقة'}
+show('phoneResult',(language==='ar'?'الرقم يبدو بصيغة صحيحة. ':'Number format looks plausible. ')+(code?(language==='ar'?'رمز الدولة: ':'Country code: ')+code+'. ':'')+(language==='ar'?'هذه ليست مصادقة على ملكية الرقم ولا تكشف هوية صاحبه.':'This does not verify ownership or reveal the owner's identity.'))}
+function checkUrl(){let raw=document.getElementById('url').value.trim();if(!raw){show('urlResult',language==='ar'?'اكتب رابطًا أولًا.':'Enter a URL first.');return}
+try{if(!/^https?:\\/\\//i.test(raw))raw='https://'+raw;const u=new URL(raw);const host=u.hostname.toLowerCase();const suspicious= u.protocol!=='https:'||host.includes('xn--')||/\\d{1,3}(\\.\\d{1,3}){3}/.test(host)||host.split('.').length>5;
+show('urlResult',(language==='ar'?'النطاق: ':'Domain: ')+host+' | '+(language==='ar'?'البروتوكول: ':'Protocol: ')+u.protocol+' | '+(language==='ar'?'مؤشر مبدئي: ':'Basic indicator: ')+(suspicious?(language==='ar'?'يحتاج حذرًا إضافيًا':'Use extra caution'):(language==='ar'?'لا توجد علامة شكلية واضحة':'No obvious formatting flag'))+'. '+(language==='ar'?'هذا الفحص لا يثبت أن الموقع آمن أو خبيث. لا تفتح روابط مجهولة ولا تدخل بياناتك.':'This check cannot prove a site is safe or malicious. Do not open unknown links or enter credentials.'))}
+catch(e){show('urlResult',language==='ar'?'تعذر قراءة الرابط.':'Could not parse URL.')}}
 </script>
-</body>
-</html>
+</body></html>
