@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152f">
+<title>GEDAWY AI | مساعدك الذكي</title>
+<style>
+:root{--navy:#07152f;--blue:#1769ff;--sky:#63c7ff;--white:#f7faff;--muted:#a9b8d2}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Tahoma,sans-serif;background:linear-gradient(135deg,#061126,#0b2450 60%,#07152f);color:var(--white);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px max(5%,calc((100% - 1100px)/2));border-bottom:1px solid #ffffff18;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}.logo span{color:var(--sky)}
+button,.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;text-decoration:none}
+.lang{background:#ffffff14;border:1px solid #ffffff30}
+main{max-width:1100px;margin:auto;padding:55px 22px}.hero{text-align:center;padding:45px 0 55px}
+.tag{display:inline-block;color:var(--sky);background:#63c7ff16;border:1px solid #63c7ff44;padding:8px 14px;border-radius:30px}
+h1{font-size:clamp(34px,6vw,62px);margin:20px 0 12px}.hero p{color:var(--muted);font-size:18px;line-height:1.8;max-width:680px;margin:0 auto 25px}
+.section-title{text-align:center;margin:20px 0 25px;font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#ffffff0b;border:1px solid #ffffff1c;border-radius:18px;padding:22px;min-height:150px;box-shadow:0 10px 35px #0002}
+.card h3{margin:0 0 10px;color:#fff}.card p{color:var(--muted);line-height:1.7;margin:0}
+.price{font-size:27px;color:var(--sky);font-weight:bold;margin:12px 0}
+footer{text-align:center;color:var(--muted);padding:35px 15px;border-top:1px solid #ffffff18;margin-top:50px}
+#notice{margin:18px auto 0;color:var(--sky);min-height:22px}
+@media(max-width:600px){header{padding:16px}.hero{padding-top:30px}main{padding:30px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">GEDAWY <span>AI</span></div>
+  <button class="lang" id="langBtn" onclick="toggleLang()">English</button>
+</header>
+<main>
+  <section class="hero">
+    <span class="tag" data-ar="منصتك الذكية في مكان واحد" data-en="Your smart platform in one place">منصتك الذكية في مكان واحد</span>
+    <h1 data-ar="خلّي الذكاء الاصطناعي يشتغل معاك" data-en="Make AI work with you">خلّي الذكاء الاصطناعي يشتغل معاك</h1>
+    <p data-ar="GEDAWY AI منصة مساعدة ذكية تجمع أدوات الدراسة والرياضة والإدارة وصناعة المحتوى في تجربة واحدة بسيطة." data-en="GEDAWY AI brings study, sports, management and content tools together in one simple experience.">GEDAWY AI منصة مساعدة ذكية تجمع أدوات الدراسة والرياضة والإدارة وصناعة المحتوى في تجربة واحدة بسيطة.</p>
+    <a class="btn" href="#services" data-ar="اكتشف الخدمات" data-en="Explore services">اكتشف الخدمات</a>
+    <div id="notice"></div>
+  </section>
+  <h2 class="section-title" id="services" data-ar="خدمات المنصة" data-en="Platform services">خدمات المنصة</h2>
+  <section class="grid">
+    <article class="card"><h3 data-ar="🎓 مساعد الدراسة" data-en="🎓 Study assistant">🎓 مساعد الدراسة</h3><p data-ar="تنظيم المذاكرة، تبسيط المعلومات، إعداد الملخصات والأسئلة." data-en="Study planning, explanations, summaries and practice questions.">تنظيم المذاكرة، تبسيط المعلومات، إعداد الملخصات والأسئلة.</p></article>
+    <article class="card"><h3 data-ar="🏅 الأكاديمية الرياضية" data-en="🏅 Sports academy">🏅 الأكاديمية الرياضية</h3><p data-ar="محتوى تدريبي وتعليمي في علوم الرياضة واللياقة." data-en="Training and learning content for sports science and fitness.">محتوى تدريبي وتعليمي في علوم الرياضة واللياقة.</p></article>
+    <article class="card"><h3 data-ar="📋 الإدارة الرياضية" data-en="📋 Sports management">📋 الإدارة الرياضية</h3><p data-ar="المساعدة في تنظيم البطولات والجداول والمهام الإدارية." data-en="Help organizing tournaments, schedules and admin tasks.">المساعدة في تنظيم البطولات والجداول والمهام الإدارية.</p></article>
+    <article class="card"><h3 data-ar="✨ صناعة المحتوى" data-en="✨ Content creation">✨ صناعة المحتوى</h3><p data-ar="أفكار منشورات ونصوص تسويقية وخطط محتوى." data-en="Post ideas, marketing copy and content plans.">أفكار منشورات ونصوص تسويقية وخطط محتوى.</p></article>
+    <article class="card"><h3 data-ar="🤖 المساعد الذكي" data-en="🤖 Smart assistant">🤖 المساعد الذكي</h3><p data-ar="واجهة موحدة للوصول إلى أدوات المساعدة الذكية." data-en="A unified interface for smart assistance tools.">واجهة موحدة للوصول إلى أدوات المساعدة الذكية.</p></article>
+    <article class="card"><h3 data-ar="📱 أدوات رقمية" data-en="📱 Digital tools">📱 أدوات رقمية</h3><p data-ar="أدوات عملية تساعدك في إنجاز مهامك اليومية." data-en="Practical tools to help with everyday tasks.">أدوات عملية تساعدك في إنجاز everyday tasks.</p></article>
+  </section>
+  <h2 class="section-title" data-ar="خطط الاستخدام" data-en="Plans">خطط الاستخدام</h2>
+  <section class="grid">
+    <article class="card"><h3 data-ar="الخطة المجانية" data-en="Free plan">الخطة المجانية</h3><div class="price" data-ar="مجانا" data-en="Free">مجانا</div><p data-ar="للتجربة والتعرف على خدمات GEDAWY AI." data-en="Try the platform and explore its services.">للتجربة والتعرف على خدمات GEDAWY AI.</p></article>
+    <article class="card"><h3 data-ar="الخطة المدفوعة" data-en="Premium plan">الخطة المدفوعة</h3><div class="price" data-ar="قريبًا" data-en="Coming soon">قريبًا</div><p data-ar="مزايا واستخدامات إضافية سيتم الإعلان عنها لاحقًا." data-en="More features and usage options will be announced soon.">مزايا واستخدامات إضافية سيتم الإعلان عنها لاحقًا.</p></article>
+  </section>
+</main>
+<footer>GEDAWY AI — <span data-ar="مشروع تقني قيد التطوير" data-en="Technology project in development">مشروع تقني قيد التطوير</span></footer>
+<script>
+let english=false;
+function toggleLang(){
+ english=!english;
+ document.documentElement.lang=english?'en':'ar';
+ document.documentElement.dir=english?'ltr':'rtl';
+ document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=english?el.dataset.en:el.dataset.ar);
+ document.getElementById('langBtn').textContent=english?'العربية':'English';
+}
+</script>
+</body>
+</html>
