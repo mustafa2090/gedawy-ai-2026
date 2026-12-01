@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050a07">
-<meta name="description" content="GEDAWY AI - منصة الذكاء الاصطناعي">
+<meta name="description" content="GEDAWY AI - Smart Assistant Platform">
 <title>GEDAWY AI | Smart Assistant</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -17,9 +17,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);
 font-family:Arial,Tahoma,sans-serif;min-height:100vh}
-button,input,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
+button:disabled{opacity:.5;cursor:not-allowed}
 #loginView{min-height:100vh;display:grid;place-items:center;padding:20px;
 background:radial-gradient(ellipse at top,#103522 0%,#050a07 65%)}
 .login-card{width:min(420px,100%);padding:32px;border:1px solid var(--border);
@@ -34,24 +35,29 @@ padding:13px 18px;font-weight:bold;width:100%;margin-top:12px}
 #appView{height:100dvh;display:flex;overflow:hidden}
 #sidebar{width:275px;flex-shrink:0;background:var(--panel);
 border-left:1px solid var(--border);padding:18px;display:flex;
-flex-direction:column;gap:16px}
+flex-direction:column;gap:8px;overflow-y:auto}
 .brand{font-size:23px;font-weight:bold;color:var(--green);padding:10px}
 .side-btn{background:transparent;color:var(--text);border:1px solid transparent;
-padding:13px;border-radius:10px;text-align:right;width:100%}
+padding:11px;border-radius:10px;text-align:right;width:100%}
 .side-btn:hover,.side-btn.active{background:#10291b;border-color:#1c5134}
-.side-title{font-size:12px;color:var(--muted);padding:8px}
-#historyList{overflow:auto}
+.side-title{font-size:12px;color:var(--muted);padding:10px 8px 5px}
+#historyList{overflow:auto;max-height:180px}
 #historyList button{display:block;width:100%;text-align:right;padding:10px;
 background:transparent;color:var(--muted);border:0;overflow:hidden;
 white-space:nowrap;text-overflow:ellipsis}
-.profile{margin-top:auto;border-top:1px solid var(--border);padding-top:15px}
-#main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{height:65px;border-bottom:1px solid var(--border);
-display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.profile{margin-top:auto;border-top:1px solid var(--border);padding-top:12px}
+#main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.topbar{height:68px;flex-shrink:0;border-bottom:1px solid var(--border);
+display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:10px}
 .topbar button{background:var(--panel2);border:1px solid var(--border);
 color:var(--text);padding:9px 12px;border-radius:9px}
+.topbar-right,.topbar-left{display:flex;align-items:center;gap:10px}
+#profileButton{display:flex;align-items:center;gap:8px;background:transparent;
+border:1px solid var(--border);padding:5px 9px;border-radius:30px;color:white}
+#profilePhoto{width:36px;height:36px;border-radius:50%;object-fit:cover;
+background:#173d29;border:1px solid var(--green)}
 #messages{flex:1;overflow:auto;padding:25px max(20px,calc((100% - 850px)/2))}
-.welcome{text-align:center;padding:12vh 10px 30px}
+.welcome{text-align:center;padding:9vh 10px 30px}
 .welcome-mark{font-size:55px;color:var(--green)}
 .welcome h1{font-size:clamp(25px,5vw,38px)}
 .welcome p{color:var(--muted)}
@@ -66,25 +72,66 @@ border-radius:10px;background:#123421;color:var(--green);font-weight:bold}
 padding:14px 17px;border-radius:14px;line-height:1.9;white-space:pre-wrap;
 overflow-wrap:anywhere;max-width:100%}
 .message.user .bubble{background:#10291b}
-.composer-wrap{padding:15px 20px 20px;border-top:1px solid var(--border)}
-.composer{max-width:850px;margin:auto;display:flex;gap:10px;
+.composer-wrap{padding:13px 20px 18px;border-top:1px solid var(--border)}
+.composer{max-width:850px;margin:auto;display:flex;align-items:flex-end;gap:8px;
 background:var(--panel);border:1px solid var(--border);
-border-radius:16px;padding:10px}
+border-radius:16px;padding:9px;position:relative}
 #promptInput{flex:1;resize:none;max-height:150px;min-height:45px;
 background:transparent;color:white;border:0;outline:none;padding:12px}
-#sendBtn{width:45px;height:45px;border:0;border-radius:12px;
-background:var(--green);font-size:22px;color:#04130b}
+.action-btn{width:43px;height:43px;flex-shrink:0;border:1px solid var(--border);
+border-radius:12px;background:#13251a;color:var(--green);font-size:20px}
+#sendBtn{background:var(--green);color:#04130b;border:0}
 .hint{text-align:center;color:var(--muted);font-size:11px;margin-top:10px}
 #toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
 background:#183222;border:1px solid var(--green);padding:13px 18px;
-border-radius:12px;z-index:20;max-width:90%;text-align:center}
+border-radius:12px;z-index:100;max-width:90%;text-align:center}
+#plusMenu{position:absolute;bottom:65px;right:0;width:min(330px,90vw);
+background:#0b150e;border:1px solid var(--border);border-radius:16px;
+padding:12px;box-shadow:0 15px 50px #000b;z-index:30}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu-item{background:#102219;border:1px solid #244431;border-radius:12px;
+padding:14px 9px;text-align:right;color:white;min-height:75px}
+.menu-item b{display:block;margin-bottom:6px;color:var(--green)}
+.menu-item small{color:var(--muted);font-size:11px}
+.menu-item:hover{border-color:var(--green);background:#153321}
+#profilePanel{position:absolute;left:15px;top:75px;width:min(370px,calc(100vw - 30px));
+max-height:80vh;overflow:auto;background:#0b150e;border:1px solid var(--border);
+border-radius:17px;padding:18px;z-index:40;box-shadow:0 15px 60px #000b}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.panel-head button,.close-btn{background:#17251b;color:white;border:1px solid var(--border);
+border-radius:8px;padding:7px 10px}
+.profile-large{display:flex;gap:13px;align-items:center;padding:12px 0}
+#profilePhotoLarge{width:65px;height:65px;border-radius:50%;object-fit:cover;
+background:#173d29;border:2px solid var(--green)}
+.info-row{padding:12px 3px;border-bottom:1px solid var(--border);line-height:1.7}
+.info-row small{display:block;color:var(--muted);font-size:11px}
+.info-row strong{overflow-wrap:anywhere;font-size:13px}
+.panel-action{width:100%;text-align:right;background:#102219;color:white;
+border:1px solid var(--border);padding:12px;border-radius:10px;margin-top:8px}
+.panel-action:hover{border-color:var(--green)}
+#previewArea{max-width:850px;margin:0 auto 8px;display:flex;gap:8px;flex-wrap:wrap}
+.preview{position:relative;background:#13251a;border:1px solid var(--border);
+border-radius:10px;padding:7px 10px;font-size:12px;color:#dfffee}
+.preview img{display:block;max-width:90px;max-height:75px;object-fit:cover;border-radius:7px}
+.preview button{background:none;border:0;color:#ff7777;margin-right:8px}
+.modal-bg{position:fixed;inset:0;background:#000b;z-index:80;
+display:grid;place-items:center;padding:15px}
+.modal{width:min(420px,100%);background:#0b150e;border:1px solid var(--border);
+border-radius:18px;padding:20px}
+.modal input,.modal select{width:100%;padding:12px;margin:7px 0;
+background:#07100a;border:1px solid var(--border);border-radius:10px;color:white}
+.status{font-size:12px;color:var(--muted);line-height:1.8}
 @media(max-width:750px){
-#sidebar{position:fixed;z-index:10;top:0;bottom:0;right:0;
+#sidebar{position:fixed;z-index:50;top:0;bottom:0;right:0;
 transform:translateX(110%);transition:.25s;width:280px}
 #sidebar.open{transform:translateX(0)}
 #messages{padding:15px}
 .suggestions{grid-template-columns:1fr}
-.welcome{padding-top:8vh}
+.welcome{padding-top:7vh}
+.topbar{padding:0 10px}
+.topbar-left strong{font-size:13px}
+#profileButton span{display:none}
+.composer-wrap{padding:10px}
 }
 </style>
 </head>
@@ -94,20 +141,17 @@ transform:translateX(110%);transition:.25s;width:280px}
 <div class="login-card">
 <div class="logo">GEDAWY AI</div>
 <p class="sub">منصتك الذكية للتعلم والعمل والإبداع</p>
-
 <form id="loginForm">
 <input id="email" type="email" placeholder="البريد الإلكتروني" required>
 <input id="password" type="password" placeholder="كلمة المرور" required>
 <button class="primary" type="submit">تسجيل الدخول</button>
 </form>
-
 <form id="registerForm" class="hidden">
 <input id="fullName" placeholder="الاسم الكامل" required>
 <input id="newEmail" type="email" placeholder="البريد الإلكتروني" required>
 <input id="newPassword" type="password" minlength="6" placeholder="كلمة المرور (6 أحرف على الأقل)" required>
 <button class="primary" type="submit">إنشاء حساب</button>
 </form>
-
 <button class="link" id="toggleAuth">إنشاء حساب جديد</button>
 <button class="link" id="forgotLink">نسيت كلمة المرور؟</button>
 <p class="sub" style="font-size:12px">GEDAWY AI © 2026</p>
@@ -117,14 +161,23 @@ transform:translateX(110%);transition:.25s;width:280px}
 <section id="appView" class="hidden">
 <aside id="sidebar">
 <div class="brand">✦ GEDAWY AI</div>
+<div class="side-title">المساعدون والأقسام</div>
 <button class="side-btn active" data-section="المساعد الذكي">✦ المساعد الذكي</button>
 <button class="side-btn" data-section="الدراسة والتعليم">▤ الدراسة والتعليم</button>
-<button class="side-btn" data-section="الرياضة واللياقة">⚡ الرياضة واللياقة</button>
+<button class="side-btn" data-section="الرياضة واللياقة">⚡ GEDAWY SPORTS AI</button>
 <button class="side-btn" data-section="البرمجة والتقنية">⌘ البرمجة والتقنية</button>
 <button class="side-btn" data-section="الأعمال والمشروعات">◈ الأعمال والمشروعات</button>
 <button class="side-btn" data-section="الكتابة والترجمة">✎ الكتابة والترجمة</button>
 <button class="side-btn" data-section="البحث والتحليل">⌕ البحث والتحليل</button>
-<button class="side-btn" data-section="الأدوات الذكية">⚙ الأدوات الذكية</button>
+<button class="side-btn" data-section="الأكاديمية والكورسات">🎓 الأكاديمية والكورسات</button>
+<button class="side-btn" data-section="العلوم الصحية">✚ العلوم الصحية</button>
+<button class="side-btn" data-section="التداول والأسواق">▥ التداول والأسواق</button>
+<button class="side-btn" data-section="المعرفة الإسلامية">☪ المعرفة الإسلامية</button>
+<button class="side-btn" data-section="دليل المؤسسات">▦ دليل المؤسسات</button>
+<button class="side-btn" data-section="فحص الأرقام والروابط">⌕ فحص الأرقام والروابط</button>
+<button class="side-btn" data-section="الأدوات الرقمية">⚙ الأدوات الرقمية</button>
+<button class="side-btn" data-section="الأمان الرقمي">♧ GEDAWY SAFE</button>
+<button class="side-btn" data-section="الإعدادات">⚙ الإعدادات</button>
 <div class="side-title">المحادثات السابقة</div>
 <div id="historyList"></div>
 <div class="profile">
@@ -136,12 +189,44 @@ transform:translateX(110%);transition:.25s;width:280px}
 
 <main id="main">
 <header class="topbar">
-<div>
-<button id="mobileMenu">☰</button>
+<div class="topbar-right">
+<button id="mobileMenu" aria-label="القائمة">☰</button>
 <strong id="sectionTitle">المساعد الذكي</strong>
 </div>
-<div><span style="color:var(--green)">●</span> GEDAWY AI</div>
+<div class="topbar-left">
+<span style="color:var(--green)">● GEDAWY AI</span>
+<button id="profileButton" title="حسابي">
+<img id="profilePhoto" alt="صورة الحساب" src="">
+<span>حسابي ▾</span>
+</button>
+</div>
 </header>
+
+<div id="profilePanel" class="hidden">
+<div class="panel-head">
+<strong>حسابي الشخصي</strong>
+<button id="closeProfile">✕</button>
+</div>
+<div class="profile-large">
+<img id="profilePhotoLarge" alt="صورة الملف الشخصي" src="">
+<div>
+<strong id="accountName">عضو GEDAWY</strong>
+<div class="status" id="accountEmail"></div>
+</div>
+</div>
+<button class="panel-action" id="changePhotoBtn">📷 تغيير صورة البروفايل</button>
+<input id="profilePhotoInput" type="file" accept="image/*" class="hidden">
+<div class="info-row"><small>معرّف الحساب</small><strong id="accountId">—</strong></div>
+<div class="info-row"><small>البريد الإلكتروني</small><strong id="accountEmail2">—</strong></div>
+<div class="info-row"><small>تاريخ إنشاء الحساب</small><strong id="accountCreated">—</strong></div>
+<div class="info-row"><small>حالة البريد</small><strong id="emailStatus">—</strong></div>
+<h4>التطبيقات والمواقع المرتبطة</h4>
+<div class="info-row"><strong>Supabase Auth</strong><small>خدمة تسجيل الدخول المستخدمة في GEDAWY AI</small></div>
+<div class="info-row"><strong>خدمات خارجية أخرى</strong><small id="connectedApps">لا توجد اتصالات خارجية موثقة حتى الآن</small></div>
+<p class="status">لن نعرض أي تطبيق على أنه مرتبط إلا بعد إتمام ربطه رسميًا ومنح الصلاحيات.</p>
+<button class="panel-action" id="refreshAccount">↻ تحديث بيانات الحساب</button>
+<button class="panel-action" id="securityInfo">🔐 معلومات الأمان</button>
+</div>
 
 <div id="messages">
 <div class="welcome">
@@ -158,10 +243,26 @@ transform:translateX(110%);transition:.25s;width:280px}
 </div>
 
 <div class="composer-wrap">
+<div id="previewArea"></div>
 <div class="composer">
-<textarea id="promptInput" placeholder="اكتب رسالتك إلى GEDAWY AI..." rows="1"></textarea>
-<button id="sendBtn">↑</button>
+<button class="action-btn" id="plusBtn" title="إرفاق وإنشاء">＋</button>
+<div id="plusMenu" class="hidden">
+<div class="menu-grid">
+<button class="menu-item" id="createImageBtn"><b>✦ إنشاء صورة</b><small>اكتب وصف الصورة المطلوبة</small></button>
+<button class="menu-item" id="locationBtn"><b>⌖ الموقع</b><small>مشاركة موقعك الحالي</small></button>
+<button class="menu-item" id="imagesBtn"><b>▧ الصور</b><small>رفع صورة أو أكثر</small></button>
+<button class="menu-item" id="videosBtn"><b>▶ الفيديوهات</b><small>اختيار فيديو</small></button>
+<button class="menu-item" id="filesBtn"><b>▤ الملفات</b><small>PDF وWord وExcel وغيرها</small></button>
 </div>
+</div>
+<input id="imageInput" type="file" accept="image/*" multiple class="hidden">
+<input id="videoInput" type="file" accept="video/*" multiple class="hidden">
+<input id="fileInput" type="file" multiple class="hidden">
+<textarea id="promptInput" placeholder="اكتب رسالتك إلى GEDAWY AI..." rows="1"></textarea>
+<button class="action-btn" id="voiceBtn" title="التحدث">🎙</button>
+<button class="action-btn" id="sendBtn" title="إرسال">↑</button>
+</div>
+<div class="hint" id="voiceStatus">اضغط + للإرفاق والإنشاء، أو الميكروفون للتحدث.</div>
 <div class="hint">قد يخطئ الذكاء الاصطناعي. راجع المعلومات المهمة.</div>
 </div>
 </main>
@@ -169,38 +270,42 @@ transform:translateX(110%);transition:.25s;width:280px}
 
 <div id="toast" class="hidden"></div>
 
+<div id="imagePromptModal" class="modal-bg hidden">
+<div class="modal">
+<div class="panel-head"><strong>إنشاء صورة بالذكاء الاصطناعي</strong><button id="closeImageModal">✕</button></div>
+<p class="status">اكتب وصف الصورة التي تريد إنشاءها. يلزم ربط خدمة توليد الصور قبل إنتاج الصورة فعليًا.</p>
+<input id="imagePrompt" placeholder="مثال: صورة سينمائية بخلفية سوداء وخضراء">
+<button class="primary" id="submitImagePrompt">إرسال الوصف للمساعد</button>
+</div>
+</div>
+
 <script>
 "use strict";
 
-/* إعدادات المشروع */
-const SUPABASE_URL =
-"https://nsfgzvbapdnauwivedfh.supabase.co";
+const SUPABASE_URL="https://nsfgzvbapdnauwivedfh.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_fbNLl6VgtNuD-o7WuuSLEw_s55RztQB";
+const FUNCTION_NAME="swift-responder";
+const API_URL=SUPABASE_URL+"/functions/v1/"+FUNCTION_NAME;
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
 
-const SUPABASE_PUBLISHABLE_KEY =
-"sb_publishable_fbNLl6VgtNuD-o7WuuSLEw_s55RztQB";
-
-/* تأكد من اسم الوظيفة في لوحة Supabase */
-const FUNCTION_NAME = "swift-responder";
-const API_URL = SUPABASE_URL + "/functions/v1/" + FUNCTION_NAME;
-
-const supabaseClient = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_PUBLISHABLE_KEY
-);
-
-const $ = id => document.getElementById(id);
-
-let currentMessages = [];
-let conversations = [];
-let currentSection = "المساعد الذكي";
-let isSending = false;
+let currentMessages=[];
+let conversations=[];
+let currentSection="المساعد الذكي";
+let isSending=false;
+let selectedFiles=[];
+let currentUser=null;
+let recognition=null;
+let isListening=false;
+let speakReplies=false;
+let selectedVoiceName="";
 
 function toast(message){
-const el = $("toast");
-el.textContent = message;
+const el=$("toast");
+el.textContent=message;
 el.classList.remove("hidden");
 clearTimeout(window.toastTimer);
-window.toastTimer = setTimeout(()=>el.classList.add("hidden"),4000);
+window.toastTimer=setTimeout(()=>el.classList.add("hidden"),4500);
 }
 
 function showLogin(){
@@ -208,28 +313,41 @@ $("loginView").classList.remove("hidden");
 $("appView").classList.add("hidden");
 }
 
-function showApp(name){
+function showApp(user){
+currentUser=user;
 $("loginView").classList.add("hidden");
 $("appView").classList.remove("hidden");
-$("profileName").textContent = name || "عضو GEDAWY";
+updateAccountPanel(user);
+}
+
+function updateAccountPanel(user){
+if(!user)return;
+const name=user.user_metadata?.full_name||user.email||"عضو GEDAWY";
+$("profileName").textContent=name;
+$("accountName").textContent=name;
+$("accountEmail").textContent=user.email||"";
+$("accountEmail2").textContent=user.email||"—";
+$("accountId").textContent=user.id||"—";
+$("accountCreated").textContent=user.created_at?
+new Date(user.created_at).toLocaleString("ar-EG"):"—";
+$("emailStatus").textContent=user.email_confirmed_at?"تم تأكيد البريد":"لم يتم تأكيد البريد بعد";
 }
 
 $("toggleAuth").addEventListener("click",()=>{
-const signup = $("registerForm").classList.contains("hidden");
+const signup=$("registerForm").classList.contains("hidden");
 $("registerForm").classList.toggle("hidden",!signup);
 $("loginForm").classList.toggle("hidden",signup);
-$("toggleAuth").textContent = signup ? "العودة لتسجيل الدخول" : "إنشاء حساب جديد";
+$("toggleAuth").textContent=signup?"العودة لتسجيل الدخول":"إنشاء حساب جديد";
 });
 
 $("loginForm").addEventListener("submit",async e=>{
 e.preventDefault();
 try{
 const {data,error}=await supabaseClient.auth.signInWithPassword({
-email:$("email").value.trim(),
-password:$("password").value
+email:$("email").value.trim(),password:$("password").value
 });
-if(error) throw error;
-showApp(data.user.user_metadata?.full_name || data.user.email);
+if(error)throw error;
+showApp(data.user);
 toast("تم تسجيل الدخول بنجاح");
 }catch(error){toast("تعذر تسجيل الدخول: "+error.message);}
 });
@@ -242,13 +360,9 @@ email:$("newEmail").value.trim(),
 password:$("newPassword").value,
 options:{data:{full_name:$("fullName").value.trim()}}
 });
-if(error) throw error;
-if(data.session){
-showApp(data.user.user_metadata?.full_name || data.user.email);
-toast("تم إنشاء الحساب");
-}else{
-toast("راجع بريدك الإلكتروني لتأكيد الحساب");
-}
+if(error)throw error;
+if(data.session){showApp(data.user);toast("تم إنشاء الحساب");}
+else toast("راجع بريدك الإلكتروني لتأكيد الحساب");
 }catch(error){toast("تعذر إنشاء الحساب: "+error.message);}
 });
 
@@ -259,7 +373,7 @@ try{
 const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
 redirectTo:location.origin+location.pathname
 });
-if(error) throw error;
+if(error)throw error;
 toast("تم إرسال رابط استعادة كلمة المرور");
 }catch(error){toast(error.message);}
 });
@@ -275,13 +389,125 @@ showLogin();
 async function restoreSession(){
 const {data,error}=await supabaseClient.auth.getSession();
 if(error){showLogin();return;}
-if(data.session){
-showApp(data.session.user.user_metadata?.full_name || data.session.user.email);
-}else{showLogin();}
+if(data.session)showApp(data.session.user);
+else showLogin();
 }
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(event==="SIGNED_OUT") showLogin();
+if(event==="SIGNED_OUT")showLogin();
+if(event==="SIGNED_IN"&&session)showApp(session.user);
+});
+
+$("profileButton").addEventListener("click",()=>{
+$("profilePanel").classList.toggle("hidden");
+$("plusMenu").classList.add("hidden");
+});
+$("closeProfile").addEventListener("click",()=>$("profilePanel").classList.add("hidden"));
+$("refreshAccount").addEventListener("click",async()=>{
+const {data,error}=await supabaseClient.auth.getUser();
+if(error||!data.user){toast("تعذر تحديث بيانات الحساب");return;}
+showApp(data.user);toast("تم تحديث بيانات الحساب");
+});
+$("securityInfo").addEventListener("click",()=>{
+toast("حافظ على سرية كلمة المرور ولا تشارك رموز تسجيل الدخول.");
+});
+
+$("changePhotoBtn").addEventListener("click",()=>$("profilePhotoInput").click());
+$("profilePhotoInput").addEventListener("change",e=>{
+const file=e.target.files[0];
+if(!file)return;
+if(!file.type.startsWith("image/")){toast("اختر صورة صالحة");return;}
+if(file.size>5*1024*1024){toast("حجم الصورة يجب ألا يتجاوز 5 ميجابايت");return;}
+const reader=new FileReader();
+reader.onload=()=>{
+$("profilePhoto").src=reader.result;
+$("profilePhotoLarge").src=reader.result;
+toast("تم تغيير الصورة في هذه الجلسة. حفظها الدائم يحتاج تخزينًا سحابيًا.");
+};
+reader.readAsDataURL(file);
+});
+
+$("plusBtn").addEventListener("click",()=>{
+$("plusMenu").classList.toggle("hidden");
+$("profilePanel").classList.add("hidden");
+});
+$("imagesBtn").addEventListener("click",()=>{$("imageInput").click();$("plusMenu").classList.add("hidden");});
+$("videosBtn").addEventListener("click",()=>{$("videoInput").click();$("plusMenu").classList.add("hidden");});
+$("filesBtn").addEventListener("click",()=>{$("fileInput").click();$("plusMenu").classList.add("hidden");});
+
+function addFiles(files){
+for(const file of files){
+if(file.size>20*1024*1024){toast("تم تجاهل ملف أكبر من 20 ميجابايت: "+file.name);continue;}
+selectedFiles.push(file);
+}
+renderPreviews();
+if(selectedFiles.length)toast("تم اختيار الملفات. لم يتم رفعها إلى الخادم بعد.");
+}
+
+$("imageInput").addEventListener("change",e=>addFiles([...e.target.files]));
+$("videoInput").addEventListener("change",e=>addFiles([...e.target.files]));
+$("fileInput").addEventListener("change",e=>addFiles([...e.target.files]));
+
+function renderPreviews(){
+const area=$("previewArea");
+area.innerHTML="";
+selectedFiles.forEach((file,index)=>{
+const item=document.createElement("div");
+item.className="preview";
+if(file.type.startsWith("image/")){
+const img=document.createElement("img");
+img.src=URL.createObjectURL(file);
+img.alt=file.name;
+item.appendChild(img);
+}
+const label=document.createElement("span");
+label.textContent=file.name;
+const remove=document.createElement("button");
+remove.textContent="×";
+remove.title="إزالة";
+remove.onclick=()=>{
+selectedFiles.splice(index,1);
+renderPreviews();
+};
+item.append(label,remove);
+area.appendChild(item);
+});
+}
+
+$("locationBtn").addEventListener("click",()=>{
+$("plusMenu").classList.add("hidden");
+if(!navigator.geolocation){toast("المتصفح لا يدعم تحديد الموقع");return;}
+toast("بانتظار إذن الوصول إلى موقعك...");
+navigator.geolocation.getCurrentPosition(position=>{
+const lat=position.coords.latitude;
+const lon=position.coords.longitude;
+const locationText="موقعي الحالي: "+lat.toFixed(6)+", "+lon.toFixed(6)+
+"\nرابط الخريطة: https://www.google.com/maps?q="+lat+","+lon;
+$("promptInput").value+=( $("promptInput").value?"\n":"")+locationText;
+toast("تم تحديد الموقع. راجع الرسالة قبل إرسالها.");
+},error=>{
+const messages={
+1:"لم تسمح بالوصول إلى الموقع.",
+2:"تعذر تحديد موقعك.",
+3:"انتهت مهلة تحديد الموقع."
+};
+toast(messages[error.code]||"حدث خطأ في تحديد الموقع");
+},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+});
+
+$("createImageBtn").addEventListener("click",()=>{
+$("plusMenu").classList.add("hidden");
+$("imagePromptModal").classList.remove("hidden");
+$("imagePrompt").focus();
+});
+$("closeImageModal").addEventListener("click",()=>$("imagePromptModal").classList.add("hidden"));
+$("submitImagePrompt").addEventListener("click",()=>{
+const prompt=$("imagePrompt").value.trim();
+if(!prompt){toast("اكتب وصف الصورة أولاً");return;}
+$("imagePromptModal").classList.add("hidden");
+$("promptInput").value="أريد إنشاء صورة بالوصف التالي: "+prompt;
+toast("تم تجهيز الوصف. خدمة توليد الصور تحتاج ربطًا منفصلًا.");
+$("promptInput").focus();
 });
 
 function renderMessages(){
@@ -334,8 +560,7 @@ messages:[...currentMessages]
 }
 currentMessages=[...c.messages];
 conversations.splice(index,1);
-renderMessages();
-updateHistory();
+renderMessages();updateHistory();
 };
 list.appendChild(btn);
 });
@@ -344,21 +569,14 @@ list.appendChild(btn);
 function newChat(){
 if(currentMessages.length){
 const first=currentMessages.find(m=>m.role==="user");
-conversations.unshift({
-title:first?.content.slice(0,35)||"محادثة جديدة",
-messages:[...currentMessages]
-});
+conversations.unshift({title:first?.content.slice(0,35)||"محادثة جديدة",
+messages:[...currentMessages]});
 }
 currentMessages=[];
-renderMessages();
-updateHistory();
+renderMessages();updateHistory();
 }
-
 $("newChat").addEventListener("click",newChat);
-
-$("mobileMenu").addEventListener("click",()=>{
-$("sidebar").classList.toggle("open");
-});
+$("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
 
 document.querySelectorAll("[data-section]").forEach(btn=>{
 btn.addEventListener("click",()=>{
@@ -367,19 +585,26 @@ btn.classList.add("active");
 currentSection=btn.dataset.section;
 $("sectionTitle").textContent=currentSection;
 $("sidebar").classList.remove("open");
+$("promptInput").placeholder="اكتب سؤالك في قسم "+currentSection+"...";
 });
 });
 
 async function sendToAssistant(messages){
 const {data,error:sessionError}=await supabaseClient.auth.getSession();
-if(sessionError) throw sessionError;
+if(sessionError)throw sessionError;
 const session=data.session;
-if(!session?.access_token) throw new Error("سجّل دخولك مجدداً");
+if(!session?.access_token)throw new Error("سجّل دخولك مجدداً");
 
-const formatted=messages.slice(-20).map(m=>({
-role:m.role==="assistant"?"model":"user",
-content:m.content
-}));
+const sectionInstruction="أنت مساعد GEDAWY AI. القسم الحالي هو: "+currentSection+
+". أجب بما يناسب تخصص هذا القسم، وكن واضحًا ودقيقًا. "+
+"إذا كان الطلب يحتاج أداة خارجية غير متاحة فلا تدّعِ أنك نفذتها.";
+
+const formatted=[
+{role:"user",content:"تعليمات سياق المحادثة: "+sectionInstruction},
+...messages.slice(-19).map(m=>({
+role:m.role==="assistant"?"model":"user",content:m.content
+}))
+];
 
 const response=await fetch(API_URL,{
 method:"POST",
@@ -390,38 +615,35 @@ headers:{
 },
 body:JSON.stringify({messages:formatted})
 });
-
 let result;
 try{result=await response.json();}
 catch{throw new Error("استجابة الخادم غير مفهومة");}
-
-if(!response.ok){
-throw new Error(result.details||result.error||"خطأ الخادم "+response.status);
-}
-if(!result.success||typeof result.reply!=="string"){
+if(!response.ok)throw new Error(result.details||result.error||"خطأ الخادم "+response.status);
+if(!result.success||typeof result.reply!=="string")
 throw new Error(result.error||"لم يصل رد صالح من المساعد");
-}
 return result.reply;
 }
 
 async function sendMessage(){
 if(isSending)return;
 const input=$("promptInput");
-const message=input.value.trim();
-if(!message)return;
+let message=input.value.trim();
+if(!message&&!selectedFiles.length)return;
 if(message.length>4000){toast("الرسالة طويلة جداً");return;}
-
+if(selectedFiles.length){
+const names=selectedFiles.map(f=>f.name).join("، ");
+message+=(message?"\n\n":"")+"الملفات المختارة (لم تُرفع إلى الخادم بعد): "+names;
+}
 const {data}=await supabaseClient.auth.getSession();
 if(!data.session){toast("سجّل دخولك أولاً");showLogin();return;}
-
 input.value="";
 currentMessages.push({role:"user",content:message});
+selectedFiles=[];
+renderPreviews();
 renderMessages();
-
 isSending=true;
 $("sendBtn").disabled=true;
 $("sendBtn").textContent="…";
-
 const typing=document.createElement("div");
 typing.className="message assistant";
 typing.id="typing";
@@ -430,19 +652,16 @@ bubble.className="bubble";
 bubble.textContent="GEDAWY AI يفكر...";
 typing.appendChild(bubble);
 $("messages").appendChild(typing);
-
 try{
 const answer=await sendToAssistant(currentMessages);
 typing.remove();
 currentMessages.push({role:"assistant",content:answer});
 renderMessages();
+if(speakReplies)speakText(answer);
 }catch(error){
 typing.remove();
 console.error(error);
-currentMessages.push({
-role:"assistant",
-content:"تعذر الاتصال بالمساعد: "+error.message
-});
+currentMessages.push({role:"assistant",content:"تعذر الاتصال بالمساعد: "+error.message});
 renderMessages();
 }finally{
 isSending=false;
@@ -454,11 +673,96 @@ input.focus();
 
 $("sendBtn").addEventListener("click",sendMessage);
 $("promptInput").addEventListener("keydown",e=>{
-if(e.key==="Enter"&&!e.shiftKey){
-e.preventDefault();
-sendMessage();
-}
+if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}
 });
+
+/* المحادثة الصوتية باستخدام قدرات المتصفح */
+function getSpeechRecognition(){
+return window.SpeechRecognition||window.webkitSpeechRecognition||null;
+}
+
+function startListening(){
+const SpeechRecognition=getSpeechRecognition();
+if(!SpeechRecognition){
+toast("التعرف على الكلام غير مدعوم في هذا المتصفح. جرّب Chrome.");
+return;
+}
+if(isListening){recognition.stop();return;}
+recognition=new SpeechRecognition();
+recognition.lang="ar-EG";
+recognition.continuous=false;
+recognition.interimResults=true;
+recognition.onstart=()=>{
+isListening=true;
+$("voiceBtn").textContent="■";
+$("voiceStatus").textContent="جاري الاستماع... تحدث الآن";
+};
+recognition.onresult=event=>{
+let finalText="";
+for(let i=event.resultIndex;i<event.results.length;i++){
+if(event.results[i].isFinal)finalText+=event.results[i][0].transcript;
+}
+if(finalText){
+$("promptInput").value=($("promptInput").value+" "+finalText).trim();
+}
+};
+recognition.onerror=event=>{
+toast("تعذر استخدام الميكروفون: "+event.error);
+};
+recognition.onend=()=>{
+isListening=false;
+$("voiceBtn").textContent="🎙";
+$("voiceStatus").textContent="انتهى الاستماع. راجع النص ثم اضغط إرسال.";
+};
+try{recognition.start();}
+catch(error){toast("تعذر بدء التسجيل");}
+}
+
+function speakText(text){
+if(!("speechSynthesis" in window)){
+toast("الرد الصوتي غير مدعوم في المتصفح");
+return;
+}
+speechSynthesis.cancel();
+const utterance=new SpeechSynthesisUtterance(text);
+const voices=speechSynthesis.getVoices();
+if(selectedVoiceName){
+const chosen=voices.find(v=>v.name===selectedVoiceName);
+if(chosen)utterance.voice=chosen;
+}
+utterance.lang=/[a-zA-Z]/.test(text)?"en-US":"ar-EG";
+utterance.rate=1;
+speechSynthesis.speak(utterance);
+}
+
+$("voiceBtn").addEventListener("click",startListening);
+
+/* إعداد الصوت من لوحة الحساب */
+const voiceSettingsButton=document.createElement("button");
+voiceSettingsButton.className="panel-action";
+voiceSettingsButton.textContent="🎧 إعدادات الصوت";
+voiceSettingsButton.onclick=()=>{
+const voices=speechSynthesis.getVoices();
+if(!voices.length){toast("لا توجد أصوات متاحة حاليًا على الجهاز");return;}
+const options=voices.map(v=>v.name).join(" | ");
+const choice=prompt("الأصوات المتاحة:\n"+options+"\n\nاكتب اسم الصوت كما يظهر:");
+if(choice&&voices.some(v=>v.name===choice)){
+selectedVoiceName=choice;
+toast("تم اختيار الصوت لهذه الجلسة");
+}else if(choice)toast("اسم الصوت غير موجود في القائمة");
+};
+$("profilePanel").appendChild(voiceSettingsButton);
+
+const autoSpeakButton=document.createElement("button");
+autoSpeakButton.className="panel-action";
+autoSpeakButton.textContent="🔊 تفعيل الرد الصوتي التلقائي";
+autoSpeakButton.onclick=()=>{
+speakReplies=!speakReplies;
+autoSpeakButton.textContent=speakReplies?
+"🔊 الرد الصوتي التلقائي: يعمل":"🔇 تفعيل الرد الصوتي التلقائي";
+toast(speakReplies?"تم تفعيل الرد الصوتي":"تم إيقاف الرد الصوتي التلقائي");
+};
+$("profilePanel").appendChild(autoSpeakButton);
 
 bindSuggestions();
 restoreSession();
