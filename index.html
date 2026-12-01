@@ -1,358 +1,560 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050805">
-<meta name="description" content="GEDAWY AI — منصة ذكية للتعلم والمعرفة والأدوات الرقمية">
-<title>GEDAWY AI | Smart Assistant</title>
-<style>
-:root{
- --bg:#050805;--panel:#0b100b;--panel2:#101810;--line:#1b3b1b;
- --green:#39ff14;--green2:#19c914;--soft:#a8ff9c;--text:#f4fff2;
- --muted:#9aaa98;--danger:#ff5c5c;--shadow:0 0 24px rgba(57,255,20,.12);
-}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,"Tahoma",sans-serif}
-body{background:radial-gradient(ellipse at 15% 0%,#102110 0,transparent 42%),var(--bg)}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.hidden{display:none!important}
-.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid #234323;background:rgba(3,7,3,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px;font-size:24px}
-.brand-mark{width:43px;height:43px;border:2px solid var(--green);border-radius:13px;display:grid;place-items:center;color:var(--green);font-size:24px;font-weight:900;box-shadow:0 0 18px #39ff1450}
-.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:0}
-.top-actions{display:flex;align-items:center;gap:10px}
-.ghost,.icon-btn{border:1px solid #284328;background:#0b120b;color:var(--text);border-radius:12px;padding:10px 14px}
-.ghost:hover,.icon-btn:hover{border-color:var(--green);color:var(--green)}
-.primary{border:0;background:linear-gradient(110deg,#28d914,#75ff36);color:#041003;font-weight:900;border-radius:13px;padding:13px 20px;box-shadow:0 0 20px #39ff1440}
-.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
-/* LOGIN */
-.login-layout{max-width:1500px;min-height:calc(100vh - 72px);margin:auto;padding:30px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
-.showcase{min-height:660px;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:34px;border:1px solid #1c461c;border-radius:28px;background:linear-gradient(135deg,#0b160b,#050805 65%);box-shadow:var(--shadow);position:relative;overflow:hidden}
-.showcase:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 35%,#39ff1420,transparent 35%),linear-gradient(120deg,transparent 45%,#39ff1408);pointer-events:none}
-.hero-tag{color:var(--green);font-weight:800;letter-spacing:2px}
-.hero-title{font-size:clamp(42px,6vw,76px);line-height:1;margin:8px 0;font-weight:1000;direction:ltr;text-align:right}
-.hero-title span{color:var(--green);text-shadow:0 0 25px #39ff1460}
-.hero-copy{font-size:clamp(18px,2vw,25px);font-weight:700;line-height:1.7;max-width:700px}
-.hero-sub{color:var(--soft);font-size:17px}
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.stat{border:1px solid #275427;background:#081008;border-radius:16px;padding:16px 10px;text-align:center}
-.stat strong{display:block;color:var(--green);font-size:25px}
-.stat small{color:var(--muted)}
-.feature-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.feature{border:1px solid #1d3d1d;border-radius:15px;padding:16px 8px;text-align:center;background:#080e08}
-.feature b{display:block;color:var(--green);font-size:25px;margin-bottom:8px}
-.feature span{font-size:12px;color:#dcebd9}
-.join-strip{border:1px solid var(--green);border-radius:16px;padding:18px;text-align:center;color:var(--soft);background:#0b160b}
-.login-card{border:1px solid #2e6a2e;border-radius:26px;padding:34px;background:linear-gradient(150deg,#0d150d,#050805);box-shadow:0 0 35px #39ff141b;max-width:560px;width:100%;justify-self:center}
-.login-logo{text-align:center;margin-bottom:22px}
-.login-logo .brand{justify-content:center;font-size:28px}
-.login-logo p{color:var(--muted);font-size:12px;margin:5px}
-.login-card h2{text-align:center;font-size:27px;margin:22px 0 8px}
-.login-card .hint{text-align:center;color:var(--muted);margin:0 0 25px}
-.field{margin:14px 0}
-.field label{display:block;color:#d7e8d3;font-size:13px;margin:0 4px 8px}
-.field input{width:100%;padding:16px;border:1px solid #405040;border-radius:13px;background:#050805;color:white;outline:none}
-.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #39ff1420}
-.login-submit{width:100%;margin-top:12px}
-.login-options{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin:14px 0}
-.login-options a,.switch-link{color:var(--green);cursor:pointer}
-.checkline{display:flex;align-items:center;gap:7px}
-.divider{display:flex;align-items:center;gap:12px;color:#849282;margin:20px 0}
-.divider:before,.divider:after{content:"";height:1px;background:#314131;flex:1}
-.social-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.social-row button{border:1px solid #435043;border-radius:12px;background:#0b120b;color:white;padding:13px}
-.social-row button:hover{border-color:var(--green)}
-.form-note{font-size:11px;color:#8e9b8b;line-height:1.6;text-align:center;margin-top:18px}
-/* CHAT APP */
-.app-shell{height:calc(100vh - 72px);min-height:580px;display:grid;grid-template-columns:280px 1fr;max-width:1700px;margin:auto}
-.sidebar{border-left:1px solid #1b351b;background:#080d08;padding:18px;display:flex;flex-direction:column;gap:15px;overflow:auto}
-.new-chat{width:100%;background:#101a10;border:1px solid #2b572b;color:var(--text);border-radius:13px;padding:13px;text-align:right}
-.new-chat:hover{border-color:var(--green);color:var(--green)}
-.side-label{font-size:11px;color:#81917f;margin:10px 5px 0}
-.side-link{display:flex;align-items:center;gap:11px;padding:11px;border-radius:11px;color:#dce8d9;font-size:14px;border:1px solid transparent}
-.side-link:hover,.side-link.active{background:#102010;border-color:#244b24;color:var(--green)}
-.history{display:flex;flex-direction:column;gap:5px}
-.history button{border:0;background:transparent;color:#aebbaa;text-align:right;padding:9px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.history button:hover{background:#111b11;color:white}
-.side-bottom{margin-top:auto;border-top:1px solid #1d321d;padding-top:14px}
-.profile{display:flex;align-items:center;gap:10px;padding:10px}
-.avatar{width:36px;height:36px;border-radius:50%;background:#1b321b;border:1px solid var(--green);display:grid;place-items:center;color:var(--green)}
-.main-chat{display:flex;flex-direction:column;min-width:0;position:relative}
-.chat-head{height:62px;border-bottom:1px solid #172817;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
-.chat-head strong{font-size:15px}
-.chat-head small{color:var(--muted)}
-.messages{flex:1;overflow:auto;padding:28px max(22px,calc((100% - 850px)/2));display:flex;flex-direction:column;gap:22px}
-.welcome{text-align:center;margin:auto 0}
-.welcome-logo{font-size:54px;color:var(--green);text-shadow:0 0 24px #39ff1470}
-.welcome h1{font-size:clamp(25px,4vw,38px);margin:10px 0}
-.welcome p{color:var(--muted);line-height:1.7}
-.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:700px;margin:26px auto 0}
-.suggestion{border:1px solid #263e26;background:#0b120b;color:#dcebd9;border-radius:14px;padding:15px;text-align:right}
-.suggestion:hover{border-color:var(--green);color:var(--green)}
-.message{max-width:850px;width:100%;display:flex;gap:12px;align-self:center;line-height:1.8}
-.message.user{flex-direction:row-reverse}
-.bubble{padding:14px 17px;border:1px solid #263d26;border-radius:16px;background:#0b120b;white-space:pre-wrap;overflow-wrap:anywhere}
-.user .bubble{background:#102010;border-color:#315a31}
-.composer-wrap{padding:14px 20px 22px}
-.composer{max-width:900px;margin:auto;border:1px solid #345334;border-radius:20px;background:#0b110b;padding:10px;box-shadow:var(--shadow)}
-.composer textarea{width:100%;resize:none;min-height:55px;max-height:180px;background:transparent;border:0;outline:0;color:white;padding:10px}
-.composer-tools{display:flex;align-items:center;justify-content:space-between;padding:4px 5px}
-.tool-buttons{display:flex;gap:7px}
-.tool-buttons button{border:1px solid #294129;background:#101810;color:#cfe3ca;border-radius:10px;padding:8px 11px}
-.tool-buttons button:hover{color:var(--green);border-color:var(--green)}
-.send-btn{width:42px;height:42px;border:0;border-radius:12px;background:var(--green);color:#041004;font-size:20px;font-weight:900}
-.disclaimer{text-align:center;color:#758272;font-size:11px;margin:9px}
-.mobile-menu{display:none}
-.toast{position:fixed;bottom:20px;left:20px;background:#122012;border:1px solid var(--green);color:white;padding:12px 16px;border-radius:12px;z-index:99;box-shadow:var(--shadow)}
-@media(max-width:950px){
- .login-layout{grid-template-columns:1fr;padding:16px}.showcase{min-height:auto;padding:24px}.login-card{max-width:650px}
- .app-shell{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;top:72px;bottom:0;right:0;width:280px;transform:translateX(105%);transition:.25s;box-shadow:-15px 0 35px #0009}
- .sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block}
-}
-@media(max-width:600px){
- .topbar{padding:0 12px;height:64px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.top-actions .ghost{padding:8px}
- .login-layout{min-height:auto}.showcase{padding:19px}.stat-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:repeat(3,1fr)}
- .login-card{padding:23px 18px}.app-shell{height:calc(100vh - 64px)}.messages{padding:18px 12px}.suggestions{grid-template-columns:1fr}
- .chat-head{padding:0 12px}.composer-wrap{padding:10px}.social-row{grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-<header class="topbar">
- <div class="brand"><div class="brand-mark">G</div><div>GEDAWY <span style="color:var(--green)">AI</span><small>Smart Assistant · Infinite Possibilities</small></div></div>
- <div class="top-actions">
-  <button class="ghost" id="langBtn">العربية / EN</button>
-  <button class="icon-btn" id="themeBtn" title="تغيير الإضاءة">☾</button>
-  <button class="icon-btn mobile-menu" id="mobileMenu" title="القائمة">☰</button>
- </div>
-</header>
 
-<main id="loginView" class="login-layout">
- <section class="showcase">
-  <div class="hero-tag">SMART ASSISTANT · INFINITE POSSIBILITIES</div>
-  <div>
-   <div style="font-size:18px;color:var(--soft)">مرحباً بك في</div>
-   <h1 class="hero-title">GEDAWY <span>AI</span></h1>
-   <div class="hero-copy">منصة شاملة للمعرفة والتعلم والأدوات الذكية</div>
-   <p class="hero-sub">تعلّم · طوّر نفسك · حقق أهدافك</p>
-  </div>
-  <div class="stat-grid">
-   <div class="stat"><strong>50+</strong><small>أداة وخدمة</small></div>
-   <div class="stat"><strong>1000+</strong><small>محتوى تعليمي</small></div>
-   <div class="stat"><strong>24/7</strong><small>مساعدك الذكي</small></div>
-   <div class="stat"><strong>AI</strong><small>تقنيات ذكية</small></div>
-  </div>
-  <div class="feature-grid">
-   <div class="feature"><b>◈</b><span>أمان وحماية</span></div>
-   <div class="feature"><b>▣</b><span>أدوات رقمية</span></div>
-   <div class="feature"><b>▤</b><span>فرص تعلم</span></div>
-   <div class="feature"><b>✚</b><span>مساعد رياضي</span></div>
-   <div class="feature"><b>♧</b><span>كورسات</span></div>
-  </div>
-  <div class="join-strip">مساحتك للتعلم والإنجاز — كل أدواتك الذكية في مكان واحد</div>
- </section>
-
- <section class="login-card">
-  <div class="login-logo">
-   <div class="brand"><div class="brand-mark">G</div><div>GEDAWY <span style="color:var(--green)">AI</span></div></div>
-   <p>Smart Assistant · Infinite Possibilities</p>
-  </div>
-  <div id="signinForm">
-   <h2>مرحباً بعودتك <span style="color:var(--green)">✦</span></h2>
-   <p class="hint">سجّل دخولك للمتابعة واستخدام جميع الخدمات</p>
-   <form id="loginForm">
-    <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com" required></div>
-    <div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required></div>
-    <div class="login-options"><label class="checkline"><input type="checkbox" id="remember"> تذكرني</label><a href="#" id="forgotLink">نسيت كلمة المرور؟</a></div>
-    <button class="primary login-submit" type="submit">تسجيل الدخول ←</button>
-   </form>
-   <div class="divider">أو</div>
-   <div class="social-row"><button type="button" id="googleBtn">الدخول بواسطة Google</button><button type="button" id="telegramBtn">الدخول بواسطة Telegram</button></div>
-   <p class="form-note">ليس لديك حساب؟ <a class="switch-link" id="showSignup">إنشاء حساب جديد</a></p>
-  </div>
-  <div id="signupForm" class="hidden">
-   <h2>إنشاء حساب جديد</h2><p class="hint">ابدأ رحلتك مع GEDAWY AI</p>
-   <form id="registerForm">
-    <div class="field"><label for="fullName">الاسم</label><input id="fullName" autocomplete="name" placeholder="اسمك الكامل" required></div>
-    <div class="field"><label for="newEmail">البريد الإلكتروني</label><input id="newEmail" type="email" autocomplete="email" placeholder="name@example.com" required></div>
-    <div class="field"><label for="newPassword">كلمة المرور</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل" required></div>
-    <button class="primary login-submit" type="submit">إنشاء الحساب</button>
-   </form>
-   <p class="form-note">لديك حساب بالفعل؟ <a class="switch-link" id="showSignin">تسجيل الدخول</a></p>
-  </div>
-  <p class="form-note">باستخدامك المنصة فأنت توافق على شروط الاستخدام وسياسة الخصوصية.</p>
- </section>
-</main>
-
-<main id="appView" class="app-shell hidden">
- <aside class="sidebar" id="sidebar">
-  <button class="new-chat" id="newChat">＋ محادثة جديدة</button>
-  <div class="side-label">مساحة العمل</div>
-  <a class="side-link active" href="#" data-section="المساعد الذكي">✦ المساعد الذكي</a>
-  <a class="side-link" href="#" data-section="GEDAWY Academy">▤ GEDAWY Academy</a>
-  <a class="side-link" href="#" data-section="المساعد الرياضي">✚ المساعد الرياضي</a>
-  <a class="side-link" href="#" data-section="الأدوات الرقمية">▣ الأدوات الرقمية</a>
-  <a class="side-link" href="#" data-section="GEDAWY SAFE">⬡ GEDAWY SAFE</a>
-  <a class="side-link" href="#" data-section="ID & LINK SCANNER">⌕ ID & LINK SCANNER</a>
-  <a class="side-link" href="#" data-section="إدارة المحتوى">▧ إدارة المحتوى</a>
-  <div class="side-label">المحادثات السابقة</div>
-  <div class="history" id="historyList"><button>لا توجد محادثات بعد</button></div>
-  <div class="side-bottom">
-   <a class="side-link" href="#" id="logoutBtn">↪ تسجيل الخروج</a>
-   <div class="profile"><div class="avatar">G</div><div><b id="profileName">عضو GEDAWY</b><div style="font-size:11px;color:var(--muted)">حساب المنصة</div></div></div>
-  </div>
- </aside>
- <section class="main-chat">
-  <div class="chat-head"><div><strong id="sectionTitle">المساعد الذكي</strong><br><small>GEDAWY AI · مساحة عملك</small></div><button class="icon-btn mobile-menu" id="closeMenu">☰</button></div>
-  <div class="messages" id="messages">
-   <div class="welcome" id="welcome">
-    <div class="welcome-logo">✦</div><h1>كيف أقدر أساعدك اليوم؟</h1>
-    <p>اسأل، تعلّم، حلّل، أو ابدأ مشروعك. اكتب طلبك وسنبدأ معاً.</p>
-    <div class="suggestions">
-     <button class="suggestion">✧ اشرح لي موضوعاً صعباً</button>
-     <button class="suggestion">▤ ساعدني في الدراسة والبحث</button>
-     <button class="suggestion">⚙️ ابتكر فكرة مشروع</button>
-     <button class="suggestion">✚ جهّز لي برنامجاً رياضياً</button>
-    </div>
-   </div>
-  </div>
-  <div class="composer-wrap">
-   <div class="composer">
-    <textarea id="promptInput" rows="2" placeholder="اكتب رسالتك إلى GEDAWY AI..."></textarea>
-    <div class="composer-tools">
-     <div class="tool-buttons"><button type="button" id="attachBtn">＋ إرفاق</button><button type="button" id="toolsBtn">⚙ الأدوات</button><input type="file" id="fileInput" class="hidden" multiple></div>
-     <button class="send-btn" id="sendBtn" title="إرسال">↑</button>
-    </div>
-   </div>
-   <div class="disclaimer">قد يخطئ الذكاء الاصطناعي؛ راجع المعلومات المهمة من مصادر موثوقة.</div>
-  </div>
- </section>
-</main>
-<div id="toast" class="toast hidden" role="status"></div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/*
-  إعداد الربط:
-  1) ضع رابط Edge Function الفعلي في API_URL.
-  2) عدّل بناء الطلب داخل sendToAssistant ليتوافق مع الـBackend الحالي.
-  3) لا تضع مفاتيح سرية أو service_role داخل HTML أبداً.
-  وضع العرض التجريبي يعمل محلياً دون اتصال بخادم.
-*/
-const API_URL = ""; // مثال: https://PROJECT.supabase.co/functions/v1/swift-responder
-const DEMO_MODE = true; // اجعلها false بعد تجهيز API_URL وطريقة المصادقة
+"use strict";
+
+/* GEDAWY AI — Supabase Connection */
+
+const SUPABASE_URL =
+  "https://nsfgzvbapdnauwivedfh.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "ضع_مفتاح_Publishable_Key_هنا";
+
+const API_URL =
+  SUPABASE_URL + "/functions/v1/swift-responder";
+
+const DEMO_MODE = false;
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
 const $ = id => document.getElementById(id);
+
 let currentSection = "المساعد الذكي";
 let conversations = [];
 let currentMessages = [];
+let isSending = false;
 
-function toast(message){
- const el=$("toast");el.textContent=message;el.classList.remove("hidden");
- clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add("hidden"),3200);
-}
-function showLogin(){ $("loginView").classList.remove("hidden");$("appView").classList.add("hidden"); }
-function showApp(name){
- $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");
- $("profileName").textContent=name||"عضو GEDAWY";$("sidebar").classList.remove("open");
-}
-function switchAuth(signup){
- $("signinForm").classList.toggle("hidden",signup);
- $("signupForm").classList.toggle("hidden",!signup);
-}
-$("showSignup").addEventListener("click",()=>switchAuth(true));
-$("showSignin").addEventListener("click",()=>switchAuth(false));
+function toast(message) {
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.remove("hidden");
 
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const email=$("email").value.trim(),password=$("password").value;
- if(DEMO_MODE){showApp(email.split("@")[0]||"عضو GEDAWY");toast("تم فتح وضع المعاينة فقط — لم يتم التحقق من حساب حقيقي.");return;}
- try{
-  // اربط هنا تسجيل الدخول الحقيقي بمزود المصادقة (مثل Supabase Auth).
-  toast("أضف تكامل المصادقة قبل تفعيل تسجيل الدخول.");
- }catch(err){toast("تعذر تسجيل الدخول: "+err.message);}
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    el.classList.add("hidden");
+  }, 3500);
+}
+
+function showLogin() {
+  $("loginView").classList.remove("hidden");
+  $("appView").classList.add("hidden");
+}
+
+function showApp(name) {
+  $("loginView").classList.add("hidden");
+  $("appView").classList.remove("hidden");
+
+  $("profileName").textContent = name || "عضو GEDAWY";
+  $("sidebar").classList.remove("open");
+}
+
+function switchAuth(signup) {
+  $("signinForm").classList.toggle("hidden", signup);
+  $("signupForm").classList.toggle("hidden", !signup);
+}
+
+$("showSignup").addEventListener("click", () => switchAuth(true));
+$("showSignin").addEventListener("click", () => switchAuth(false));
+
+/* Authentication: Login */
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    showApp(
+      data.user.user_metadata?.full_name ||
+      email.split("@")[0]
+    );
+
+    toast("تم تسجيل الدخول بنجاح");
+  } catch (error) {
+    toast("تعذر تسجيل الدخول: " + error.message);
+  }
 });
-$("registerForm").addEventListener("submit",e=>{
- e.preventDefault();
- if(DEMO_MODE){toast("نموذج التسجيل تجريبي حالياً. يلزم ربط خدمة المصادقة لإنشاء حساب فعلي.");return;}
- toast("أضف تكامل إنشاء الحساب قبل التفعيل.");
+
+/* Authentication: Signup */
+
+$("registerForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const name = $("fullName").value.trim();
+  const email = $("newEmail").value.trim();
+  const password = $("newPassword").value;
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: name
+          }
+        }
+      });
+
+    if (error) throw error;
+
+    if (data.session) {
+      showApp(name);
+      toast("تم إنشاء الحساب بنجاح");
+    } else {
+      toast("راجع بريدك الإلكتروني لتأكيد الحساب");
+    }
+
+  } catch (error) {
+    toast("تعذر إنشاء الحساب: " + error.message);
+  }
 });
-$("forgotLink").addEventListener("click",e=>{e.preventDefault();toast("اربط استعادة كلمة المرور بخدمة المصادقة.");});
-$("googleBtn").addEventListener("click",()=>toast("يتطلب إعداد Google OAuth في مزود المصادقة."));
-$("telegramBtn").addEventListener("click",()=>toast("يتطلب إعداد Telegram Login وربطه بالخادم."));
-$("logoutBtn").addEventListener("click",e=>{e.preventDefault();showLogin();currentMessages=[];renderMessages();});
-$("newChat").addEventListener("click",newChat);
-$("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
-$("closeMenu").addEventListener("click",()=>$("sidebar").classList.remove("open"));
-$("langBtn").addEventListener("click",()=>toast("واجهة العربية جاهزة؛ أضف قاموس الترجمات لتفعيل الإنجليزية بالكامل."));
-$("themeBtn").addEventListener("click",()=>toast("هوية الأسود والأخضر معتمدة حالياً."));
-$("attachBtn").addEventListener("click",()=>$("fileInput").click());
-$("fileInput").addEventListener("change",e=>{
- const files=[...e.target.files];if(files.length)toast("تم اختيار "+files.length+" ملف. يلزم ربط الرفع بالخادم لإرساله للمساعد.");
+
+/* Password Recovery */
+
+$("forgotLink").addEventListener("click", async e => {
+  e.preventDefault();
+
+  const email = $("email").value.trim();
+
+  if (!email) {
+    toast("اكتب بريدك الإلكتروني أولاً");
+    return;
+  }
+
+  try {
+    const { error } =
+      await supabaseClient.auth.resetPasswordForEmail(email);
+
+    if (error) throw error;
+
+    toast("تم إرسال رابط استعادة كلمة المرور");
+  } catch (error) {
+    toast("تعذر إرسال الرابط: " + error.message);
+  }
 });
-$("toolsBtn").addEventListener("click",()=>toast("اختر الأداة من القائمة الجانبية."));
-document.querySelectorAll(".suggestion").forEach(btn=>btn.addEventListener("click",()=>{$("promptInput").value=btn.textContent.replace(/^[^\u0600-\u06FFa-zA-Z]+/,"").trim();$("promptInput").focus();}));
-document.querySelectorAll(".side-link[data-section]").forEach(link=>link.addEventListener("click",e=>{
- e.preventDefault();document.querySelectorAll(".side-link[data-section]").forEach(x=>x.classList.remove("active"));
- link.classList.add("active");currentSection=link.dataset.section;$("sectionTitle").textContent=currentSection;
- $("sidebar").classList.remove("open");
- if(currentSection!=="المساعد الذكي")toast("قسم "+currentSection+" ظاهر في الواجهة؛ يلزم توصيل وظيفته وخدماته.");
-}));
-$("sendBtn").addEventListener("click",sendMessage);
-$("promptInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}});
-function newChat(){
- if(currentMessages.length)conversations.unshift({title:currentMessages.find(m=>m.role==="user")?.content.slice(0,36)||"محادثة جديدة",messages:currentMessages});
- currentMessages=[];renderMessages();updateHistory();$("promptInput").focus();
+
+/* Social Login */
+
+$("googleBtn").addEventListener("click", async () => {
+  try {
+    const { error } =
+      await supabaseClient.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin +
+            window.location.pathname
+        }
+      });
+
+    if (error) throw error;
+  } catch (error) {
+    toast("تعذر تسجيل الدخول بواسطة Google: " + error.message);
+  }
+});
+
+$("telegramBtn").addEventListener("click", () => {
+  toast("تسجيل Telegram يحتاج إعداداً منفصلاً");
+});
+
+/* Restore Existing Session */
+
+async function restoreSession() {
+  try {
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+      showApp(
+        data.session.user.user_metadata?.full_name ||
+        data.session.user.email?.split("@")[0]
+      );
+    } else {
+      showLogin();
+    }
+  } catch (error) {
+    console.error("Session error:", error);
+    showLogin();
+  }
 }
-function addMessage(role,content){
- currentMessages.push({role,content});renderMessages();updateHistory();
+
+supabaseClient.auth.onAuthStateChange(
+  (event, session) => {
+    if (session) {
+      showApp(
+        session.user.user_metadata?.full_name ||
+        session.user.email?.split("@")[0]
+      );
+    } else if (event === "SIGNED_OUT") {
+      showLogin();
+    }
+  }
+);
+
+/* Logout */
+
+$("logoutBtn").addEventListener("click", async e => {
+  e.preventDefault();
+
+  try {
+    const { error } =
+      await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    currentMessages = [];
+    renderMessages();
+    showLogin();
+    toast("تم تسجيل الخروج");
+  } catch (error) {
+    toast("تعذر تسجيل الخروج");
+  }
+});
+
+/* Interface Controls */
+
+$("newChat").addEventListener("click", newChat);
+
+$("mobileMenu").addEventListener("click", () => {
+  $("sidebar").classList.toggle("open");
+});
+
+$("closeMenu").addEventListener("click", () => {
+  $("sidebar").classList.remove("open");
+});
+
+$("langBtn").addEventListener("click", () => {
+  toast("سيتم تفعيل الترجمة الكاملة في تحديث لاحق");
+});
+
+$("themeBtn").addEventListener("click", () => {
+  toast("هوية الأسود والأخضر معتمدة");
+});
+
+$("attachBtn").addEventListener("click", () => {
+  $("fileInput").click();
+});
+
+$("fileInput").addEventListener("change", e => {
+  const files = [...e.target.files];
+
+  if (files.length) {
+    toast("تم اختيار " + files.length + " ملف");
+  }
+});
+
+$("toolsBtn").addEventListener("click", () => {
+  toast("اختر الأداة من القائمة الجانبية");
+});
+
+/* Suggestions */
+
+function bindSuggestions() {
+  document.querySelectorAll(".suggestion").forEach(btn => {
+    btn.onclick = () => {
+      $("promptInput").value =
+        btn.textContent.replace(
+          /^[^\u0600-\u06FFa-zA-Z]+/,
+          ""
+        ).trim();
+
+      $("promptInput").focus();
+    };
+  });
 }
-function renderMessages(){
- const root=$("messages");root.innerHTML="";
- if(!currentMessages.length){
-  const welcome=document.createElement("div");welcome.className="welcome";welcome.id="welcome";
-  welcome.innerHTML='<div class="welcome-logo">✦</div><h1>كيف أقدر أساعدك اليوم؟</h1><p>اسأل، تعلّم، حلّل، أو ابدأ مشروعك. اكتب طلبك وسنبدأ معاً.</p><div class="suggestions"><button class="suggestion">✧ اشرح لي موضوعاً صعباً</button><button class="suggestion">▤ ساعدني في الدراسة والبحث</button><button class="suggestion">⚙️ ابتكر فكرة مشروع</button><button class="suggestion">✚ جهّز لي برنامجاً رياضياً</button></div>';
-  root.appendChild(welcome);welcome.querySelectorAll(".suggestion").forEach(b=>b.onclick=()=>{$("promptInput").value=b.textContent;$("promptInput").focus();});return;
- }
- currentMessages.forEach(m=>{
-  const row=document.createElement("div");row.className="message "+(m.role==="user"?"user":"assistant");
-  const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=m.role==="user"?"أنت":"G";
-  const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=m.content;
-  row.append(avatar,bubble);root.appendChild(row);
- });
- root.scrollTop=root.scrollHeight;
+
+bindSuggestions();
+
+/* Sections */
+
+document.querySelectorAll("[data-section]").forEach(link => {
+  link.addEventListener("click", e => {
+    e.preventDefault();
+
+    document.querySelectorAll("[data-section]")
+      .forEach(x => x.classList.remove("active"));
+
+    link.classList.add("active");
+
+    currentSection = link.dataset.section;
+
+    $("sectionTitle").textContent = currentSection;
+
+    $("sidebar").classList.remove("open");
+
+    if (currentSection !== "المساعد الذكي") {
+      toast("قسم " + currentSection + " قيد التطوير");
+    }
+  });
+});
+
+/* Chat */
+
+$("sendBtn").addEventListener("click", sendMessage);
+
+$("promptInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+function newChat() {
+  if (currentMessages.length) {
+    const firstMessage =
+      currentMessages.find(m => m.role === "user");
+
+    conversations.unshift({
+      title: firstMessage?.content.slice(0, 36) ||
+        "محادثة جديدة",
+      messages: [...currentMessages]
+    });
+  }
+
+  currentMessages = [];
+  renderMessages();
+  updateHistory();
+  $("promptInput").focus();
 }
-function updateHistory(){
- const list=$("historyList");list.innerHTML="";
- const titles=[...conversations.map(c=>c.title),...(currentMessages.length?[currentMessages.find(m=>m.role==="user")?.content.slice(0,36)||"محادثة جديدة"]:[])].slice(0,8);
- if(!titles.length){list.innerHTML="<button>لا توجد محادثات بعد</button>";return;}
- titles.forEach(title=>{const b=document.createElement("button");b.textContent="◦ "+title;b.title=title;list.appendChild(b);});
+
+function addMessage(role, content) {
+  currentMessages.push({ role, content });
+  renderMessages();
+  updateHistory();
 }
-async function sendMessage(){
- const input=$("promptInput"),text=input.value.trim();if(!text)return;
- input.value="";addMessage("user",text);
- if(DEMO_MODE){
-  setTimeout(()=>addMessage("assistant","أهلاً بك في GEDAWY AI. الواجهة تعمل في وضع المعاينة، لكن المساعد غير متصل بخادم الذكاء الاصطناعي بعد. لتفعيل الردود الحقيقية، اربط API_URL بـ Edge Function واضبط المصادقة وشكل البيانات في sendToAssistant()."),350);
-  return;
- }
- try{
-  const answer=await sendToAssistant(text);addMessage("assistant",answer);
- }catch(err){addMessage("assistant","تعذر الاتصال بالمساعد. راجع إعدادات الخادم والاتصال ثم حاول مرة أخرى.");console.error(err);}
+
+function renderMessages() {
+  const root = $("messages");
+  root.innerHTML = "";
+
+  if (!currentMessages.length) {
+    const welcome = document.createElement("div");
+
+    welcome.className = "welcome";
+
+    welcome.innerHTML =
+      '<div class="welcome-logo">✦</div>' +
+      '<h1>كيف أقدر أساعدك اليوم؟</h1>' +
+      '<p>اسأل، تعلّم، حلّل، أو ابدأ مشروعك.</p>' +
+      '<div class="suggestions">' +
+      '<button class="suggestion">✧ اشرح لي موضوعاً صعباً</button>' +
+      '<button class="suggestion">▤ ساعدني في الدراسة والبحث</button>' +
+      '<button class="suggestion">⚙️ ابتكر فكرة مشروع</button>' +
+      '<button class="suggestion">✚ جهّز لي برنامجاً رياضياً</button>' +
+      '</div>';
+
+    root.appendChild(welcome);
+    bindSuggestions();
+    return;
+  }
+
+  currentMessages.forEach(m => {
+    const row = document.createElement("div");
+
+    row.className =
+      "message " +
+      (m.role === "user" ? "user" : "assistant");
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = m.role === "user" ? "أنت" : "G";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = m.content;
+
+    row.append(avatar, bubble);
+    root.appendChild(row);
+  });
+
+  root.scrollTop = root.scrollHeight;
 }
-async function sendToAssistant(message){
- if(!API_URL)throw new Error("API_URL is not configured");
- const response=await fetch(API_URL,{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  // عدّل body ورؤوس المصادقة لتطابق Edge Function الموجودة لديك.
-  body:JSON.stringify({message,section:currentSection})
- });
- if(!response.ok)throw new Error("HTTP "+response.status);
- const data=await response.json();
- return data.reply||data.response||data.message||"وصل رد من الخادم لكن لم يتم التعرف على حقل النص.";
+
+function updateHistory() {
+  const list = $("historyList");
+  list.innerHTML = "";
+
+  const titles = [
+    ...conversations.map(c => c.title),
+    ...(currentMessages.length
+      ? [
+          currentMessages.find(m => m.role === "user")
+            ?.content.slice(0, 36) || "محادثة جديدة"
+        ]
+      : [])
+  ].slice(0, 8);
+
+  if (!titles.length) {
+    list.innerHTML = "<button>لا توجد محادثات بعد</button>";
+    return;
+  }
+
+  titles.forEach(title => {
+    const button = document.createElement("button");
+    button.textContent = "◦ " + title;
+    button.title = title;
+    list.appendChild(button);
+  });
 }
+
+/* Real AI Connection */
+
+async function sendToAssistant(messages) {
+
+  if (!API_URL) {
+    throw new Error("رابط المساعد غير مضبوط");
+  }
+
+  if (
+    !SUPABASE_PUBLISHABLE_KEY ||
+    SUPABASE_PUBLISHABLE_KEY.includes("ضع_مفتاح")
+  ) {
+    throw new Error("يجب إضافة مفتاح Supabase العام");
+  }
+
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  const session = sessionData.session;
+
+  if (!session?.access_token) {
+    throw new Error("انتهت جلسة الدخول. سجّل دخولك مجدداً");
+  }
+
+  const formattedMessages = messages
+    .slice(-20)
+    .map(message => ({
+      role: message.role === "assistant"
+        ? "model"
+        : "user",
+      content: message.content
+    }));
+
+  const response = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + session.access_token,
+      "apikey": SUPABASE_PUBLISHABLE_KEY
+    },
+    body: JSON.stringify({
+      messages: formattedMessages
+    })
+  });
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("الخادم أرسل استجابة غير مفهومة");
+  }
+
+  if (!response.ok) {
+    throw new Error(
+      data.details ||
+      data.error ||
+      "خطأ في الاتصال بالخادم: " + response.status
+    );
+  }
+
+  if (!data.success || typeof data.reply !== "string") {
+    throw new Error(
+      data.error || "لم يصل رد صالح من المساعد"
+    );
+  }
+
+  return data.reply;
+}
+
+/* Send Message */
+
+async function sendMessage() {
+  if (isSending) return;
+
+  const input = $("promptInput");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  if (text.length > 4000) {
+    toast("الرسالة أطول من الحد المسموح");
+    return;
+  }
+
+  const { data } =
+    await supabaseClient.auth.getSession();
+
+  if (!data.session) {
+    toast("سجّل دخولك أولاً");
+    showLogin();
+    return;
+  }
+
+  input.value = "";
+
+  addMessage("user", text);
+
+  isSending = true;
+  $("sendBtn").disabled = true;
+  $("sendBtn").textContent = "…";
+
+  const typing = document.createElement("div");
+  typing.className = "message assistant";
+  typing.id = "typingIndicator";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = "GEDAWY AI يفكر...";
+
+  typing.appendChild(bubble);
+  $("messages").appendChild(typing);
+
+  try {
+    const answer = await sendToAssistant(currentMessages);
+
+    typing.remove();
+
+    addMessage("assistant", answer);
+
+  } catch (error) {
+    typing.remove();
+
+    console.error("GEDAWY AI:", error);
+
+    addMessage(
+      "assistant",
+      "تعذر الاتصال بالمساعد: " + error.message
+    );
+
+  } finally {
+    isSending = false;
+    $("sendBtn").disabled = false;
+    $("sendBtn").textContent = "↑";
+    input.focus();
+  }
+}
+
+/* Start */
+
+restoreSession();
+
 </script>
-</body>
- </html>
